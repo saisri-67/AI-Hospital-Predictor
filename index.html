@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teamsparks Hospital - Staff Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('OIP.jpg') center/cover no-repeat fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+        }
+
+        .hospital-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .hospital-logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #edeef2 0%, #88858b 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 40px;
+            color: white;
+        }
+
+        .hospital-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .hospital-subtitle {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #999;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+
+        .remember-forgot input[type="checkbox"] {
+            cursor: pointer;
+        }
+
+        .remember-forgot label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .forgot-password {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-bottom: 15px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        .footer-text a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+
+        .alert {
+            display: none;
+            padding: 12px 15px;
+            background-color: #fee;
+            color: #c33;
+            border-left: 4px solid #c33;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .alert.success {
+            background-color: #efe;
+            color: #3c3;
+            border-left-color: #3c3;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hospital-header">
+            <div class="hospital-logo">🏥</div>
+            <div class="hospital-name">Teamsparks Hospital</div>
+            <div class="hospital-subtitle">Staff Login Portal</div>
+        </div>
+
+        <div id="alert" class="alert"></div>
+
+        <form id="loginForm" onsubmit="handleLogin(event)" autocomplete="off">
+            <!-- Hidden dummy fields to discourage browser autofill -->
+            <input type="text" name="fakeusernameremembered" style="display:none">
+            <input type="password" name="fakepasswordremembered" style="display:none">
+            <div class="form-group">
+                <label for="staffId">Staff ID</label>
+                <input 
+                    type="text" 
+                    id="staffId" 
+                    name="staffId" 
+                    placeholder="Enter your Staff ID" 
+                    required
+                    autocomplete="off"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="Enter your password" 
+                    required
+                    autocomplete="new-password"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                >
+            </div>
+
+            <div class="remember-forgot">
+                <label style="font-weight: normal;">
+                    <input type="checkbox" id="rememberMe" name="rememberMe">
+                    Remember me
+                </label>
+                <a href="#" class="forgot-password" onclick="handleForgotPassword(event)">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <div class="footer-text">
+            <p>Need help? <a href="#" onclick="handleSupport(event)">Contact Support</a></p>
+        </div>
+        
+    </div>
+
+    <script>
+        
+        // Valid credentials map (staffId -> password). Added TS02 per request.
+        const VALID_CREDENTIALS = {
+            'TS01': 'Saisri@2007',
+            'TS02': 'Saisri@2007'
+        };
+
+        // Handle form submission
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const staffId = document.getElementById('staffId').value.trim();
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            // Basic validation
+            if (!staffId || !password) {
+                showAlert('Please fill in all fields', false);
+                return;
+            }
+            
+            // Verify credentials against allowed list
+            if (!VALID_CREDENTIALS[staffId] || VALID_CREDENTIALS[staffId] !== password) {
+                showAlert('Invalid Staff ID or Password. Please try again.', false);
+                return;
+            }
+            
+            // Remember me functionality disabled for automatic pre-fill
+            
+            // Login successful
+            showAlert('Login successful! Redirecting to dashboard...', true);
+            
+            console.log({
+                staffId: staffId,
+                rememberMe: rememberMe
+            });
+            
+            // Redirect to dashboard after 1.5 seconds
+            setTimeout(() => {
+                window.location.href = 'Dashboard.html';
+            }, 1500);
+        }
+        
+        // Handle forgot password
+        function handleForgotPassword(event) {
+            event.preventDefault();
+            const staffId = document.getElementById('staffId').value.trim();
+            
+            if (!staffId) {
+                showAlert('Please enter your Staff ID to reset password', false);
+                return;
+            }
+            
+            alert('Password reset link has been sent to your registered email.\nStaff ID: ' + staffId);
+        }
+        
+        // Handle support
+        function handleSupport(event) {
+            event.preventDefault();
+            alert('Support Contact:\nEmail: support@teamsparkshospital.com\nPhone: +1-800-XXX-XXXX\nAvailable 24/7');
+        }
+        
+        // Show alert message
+        function showAlert(message, isSuccess) {
+            const alertDiv = document.getElementById('alert');
+            alertDiv.textContent = message;
+            alertDiv.style.display = 'block';
+            alertDiv.className = 'alert' + (isSuccess ? ' success' : '');
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                alertDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        // No automatic loading of saved credentials to prevent autofill
+    </script>
+</body>
+</html>

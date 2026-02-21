@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Support - Teamsparks Hospital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .hospital-logo {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #667eea;
+            font-size: 20px;
+        }
+
+        .header-title h1 {
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid white;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Container */
+        .container {
+            margin-top: 80px;
+            padding: 30px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Page Title */
+        .page-title {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .page-title h2 {
+            color: #667eea;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card h4 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.8;
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .contact-info a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 15px;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            background: #764ba2;
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .container {
+                padding: 15px;
+                margin-top: 100px;
+            }
+
+            .page-title h2 {
+                font-size: 22px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <div class="hospital-logo">🏥</div>
+            <div class="header-title">
+                <h1>Teamsparks Hospital</h1>
+            </div>
+        </div>
+        <div class="header-right">
+            <button class="logout-btn" onclick="handleLogout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Back Button -->
+        <a href="Dashboard.html" class="back-button">← Back to Dashboard</a>
+
+        <!-- Page Title -->
+        <div class="page-title">
+            <h2>🏥 Hospital Information & Support</h2>
+            <p>Complete contact information and support services for Teamsparks Hospital staff</p>
+        </div>
+
+        <!-- Info Grid -->
+        <div class="info-grid">
+            <!-- Hospital Contact -->
+            <div class="info-card">
+                <h4>📞 Hospital Contact</h4>
+                <p><strong>Hospital Name:</strong> Teamsparks Hospital</p>
+                <p><strong>Main Line:</strong> +1 (555) 234-5678</p>
+                <p><strong>Emergency:</strong> +1 (555) 234-5679</p>
+                <p><strong>Fax:</strong> +1 (555) 234-5690</p>
+                <div class="contact-info">
+                    <p><a href="tel:+15552345678">📱 Call Main Line</a> | <a href="tel:+15552345679">🚨 Emergency</a></p>
+                </div>
+            </div>
+
+            <!-- Hospital Address -->
+            <div class="info-card">
+                <h4>📍 Hospital Address</h4>
+                <p><strong>Main Campus:</strong></p>
+                <p>123 Healthcare Avenue<br>Medical City, MC 45678<br>United States</p>
+                <p><strong>Hours:</strong> 24/7 Emergency Services</p>
+                <p><strong>General:</strong> 6:00 AM - 8:00 PM</p>
+                <div class="contact-info">
+                    <p><a href="#" onclick="alert('Opening directions...')">📍 Get Directions</a></p>
+                </div>
+            </div>
+
+            <!-- Online Support -->
+            <div class="info-card">
+                <h4>🌐 Online Support</h4>
+                <p><strong>Email:</strong> support@teamsparks-hospital.com</p>
+                <p><strong>Website:</strong> www.teamsparks-hospital.com</p>
+                <p><strong>Patient Portal:</strong> portal.teamsparks-hospital.com</p>
+                <p><strong>Support Ticket:</strong> support.teamsparks-hospital.com</p>
+                <div class="contact-info">
+                    <p><a href="mailto:support@teamsparks-hospital.com">✉️ Send Email</a> | <a href="https://www.teamsparks-hospital.com" target="_blank">🌐 Visit Website</a></p>
+                </div>
+            </div>
+
+            <!-- Staff Support Services -->
+            <div class="info-card">
+                <h4>👥 Staff Support Services</h4>
+                <p><strong>HR Department:</strong><br>hr@teamsparks-hospital.com<br>+1 (555) 234-5683</p>
+                <p><strong>IT Helpdesk:</strong><br>+1 (555) 234-5680<br>ithelp@teamsparks-hospital.com</p>
+                <p><strong>Employee Assistance:</strong><br>+1 (555) 234-5681</p>
+                <p><strong>Benefits Line:</strong><br>+1 (555) 234-5682</p>
+            </div>
+
+            <!-- Department Hours -->
+            <div class="info-card">
+                <h4>⏰ Department Hours</h4>
+                <p><strong>Emergency Department:</strong> 24/7</p>
+                <p><strong>Surgery:</strong> 7:00 AM - 10:00 PM</p>
+                <p><strong>Outpatient Clinic:</strong> 8:00 AM - 6:00 PM</p>
+                <p><strong>ICU:</strong> 24/7</p>
+                <p><strong>Radiology:</strong> 6:00 AM - 10:00 PM</p>
+                <p><strong>Lab Services:</strong> 6:00 AM - 8:00 PM</p>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="info-card">
+                <h4>📋 Quick Links & Resources</h4>
+                <p><strong>Staff Portal:</strong> portal.teamsparks-hospital.com</p>
+                <p><strong>Training Center:</strong> training.teamsparks-hospital.com</p>
+                <p><strong>Resource Library:</strong> resources.teamsparks-hospital.com</p>
+                <p><strong>Policy Documents:</strong> policies.teamsparks-hospital.com</p>
+                <div class="contact-info">
+                    <p><a href="#" onclick="alert('Accessing staff portal...')">🔗 Access Portal</a></p>
+                </div>
+            </div>
+
+            <!-- Emergency Contacts -->
+            <div class="info-card">
+                <h4>🚨 Emergency Contacts</h4>
+                <p><strong>Emergency Room:</strong><br>+1 (555) 234-5679</p>
+                <p><strong>Ambulance Service:</strong><br>+1 (555) 234-5688</p>
+                <p><strong>Crisis Hotline:</strong><br>+1 (555) 234-5689</p>
+                <p><strong>Poison Control:</strong><br>1-800-222-1222</p>
+            </div>
+
+            <!-- Departments -->
+            <div class="info-card">
+                <h4>🏢 Major Departments</h4>
+                <p><strong>Cardiology:</strong> +1 (555) 234-5691</p>
+                <p><strong>Neurology:</strong> +1 (555) 234-5692</p>
+                <p><strong>Oncology:</strong> +1 (555) 234-5693</p>
+                <p><strong>Pediatrics:</strong> +1 (555) 234-5694</p>
+                <p><strong>Orthopedics:</strong> +1 (555) 234-5695</p>
+            </div>
+
+            <!-- Visiting Hours -->
+            <div class="info-card">
+                <h4>🕐 Visiting Hours</h4>
+                <p><strong>General Wards:</strong><br>10:00 AM - 12:00 PM<br>3:00 PM - 7:00 PM</p>
+                <p><strong>ICU:</strong><br>Limited visiting by arrangement</p>
+                <p><strong>Pediatrics:</strong><br>One parent allowed 24/7</p>
+                <p><strong>Maternity:</strong><br>10:00 AM - 8:00 PM</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2026 Teamsparks Hospital. All rights reserved. | For emergencies, dial 911 or call +1 (555) 234-5679</p>
+        </div>
+    </div>
+
+    <script>
+        // Handle logout
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('staffId');
+                alert('You have been logged out successfully!');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>

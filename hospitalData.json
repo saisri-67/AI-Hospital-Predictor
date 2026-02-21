@@ -1,0 +1,277 @@
+{
+  "hospital": "Teamsparks Hospital",
+  "dataCollectionPeriod": "2023-2025",
+  "lastUpdated": "2025-12-15",
+  "summary": {
+    "totalPatients": 45230,
+    "totalStaffMembers": 385,
+    "totalBeds": 450,
+    "icuBeds": 85,
+    "emergencyBeds": 40
+  },
+  "seasonalData": {
+    "2023": {
+      "spring": {
+        "season": "Spring 2023",
+        "monthRange": "March - May",
+        "bedOccupancy": 68,
+        "medicalStaff": 320,
+        "suppliesConsumption": 65,
+        "equipmentUtilization": 60,
+        "icuBedOccupancy": 58,
+        "emergencyDailyCases": 380,
+        "patientsAdmitted": 3450,
+        "patientsDischarged": 3420,
+        "surgicalProcedures": 1250,
+        "outpatientVisits": 5600
+      },
+      "summer": {
+        "season": "Summer 2023",
+        "monthRange": "June - August",
+        "bedOccupancy": 82,
+        "medicalStaff": 315,
+        "suppliesConsumption": 72,
+        "equipmentUtilization": 68,
+        "icuBedOccupancy": 62,
+        "emergencyDailyCases": 420,
+        "patientsAdmitted": 4100,
+        "patientsDischarged": 4050,
+        "surgicalProcedures": 1450,
+        "outpatientVisits": 6200
+      },
+      "fall": {
+        "season": "Fall 2023",
+        "monthRange": "September - November",
+        "bedOccupancy": 76,
+        "medicalStaff": 325,
+        "suppliesConsumption": 78,
+        "equipmentUtilization": 74,
+        "icuBedOccupancy": 80,
+        "emergencyDailyCases": 450,
+        "patientsAdmitted": 3800,
+        "patientsDischarged": 3750,
+        "surgicalProcedures": 1380,
+        "outpatientVisits": 5900
+      },
+      "winter": {
+        "season": "Winter 2023",
+        "monthRange": "December - February",
+        "bedOccupancy": 86,
+        "medicalStaff": 365,
+        "suppliesConsumption": 92,
+        "equipmentUtilization": 85,
+        "icuBedOccupancy": 92,
+        "emergencyDailyCases": 520,
+        "patientsAdmitted": 4600,
+        "patientsDischarged": 4550,
+        "surgicalProcedures": 1620,
+        "outpatientVisits": 7100
+      }
+    },
+    "2024": {
+      "spring": {
+        "season": "Spring 2024",
+        "monthRange": "March - May",
+        "bedOccupancy": 70,
+        "medicalStaff": 325,
+        "suppliesConsumption": 68,
+        "equipmentUtilization": 62,
+        "icuBedOccupancy": 60,
+        "emergencyDailyCases": 385,
+        "patientsAdmitted": 3520,
+        "patientsDischarged": 3490,
+        "surgicalProcedures": 1280,
+        "outpatientVisits": 5750
+      },
+      "summer": {
+        "season": "Summer 2024",
+        "monthRange": "June - August",
+        "bedOccupancy": 84,
+        "medicalStaff": 318,
+        "suppliesConsumption": 75,
+        "equipmentUtilization": 70,
+        "icuBedOccupancy": 64,
+        "emergencyDailyCases": 425,
+        "patientsAdmitted": 4200,
+        "patientsDischarged": 4150,
+        "surgicalProcedures": 1500,
+        "outpatientVisits": 6400
+      },
+      "rainy": {
+        "season": "Rainy 2024",
+        "monthRange": "September - November",
+        "bedOccupancy": 80,
+        "medicalStaff": 340,
+        "suppliesConsumption": 82,
+        "equipmentUtilization": 75,
+        "icuBedOccupancy": 78,
+        "emergencyDailyCases": 465,
+        "patientsAdmitted": 4050,
+        "patientsDischarged": 4000,
+        "surgicalProcedures": 1400,
+        "outpatientVisits": 6050
+      },
+      "fall": {
+        "season": "Fall 2024",
+        "monthRange": "September - November",
+        "bedOccupancy": 77,
+        "medicalStaff": 330,
+        "suppliesConsumption": 80,
+        "equipmentUtilization": 76,
+        "icuBedOccupancy": 82,
+        "emergencyDailyCases": 455,
+        "patientsAdmitted": 3900,
+        "patientsDischarged": 3850,
+        "surgicalProcedures": 1420,
+        "outpatientVisits": 6100
+      },
+      "winter": {
+        "season": "Winter 2024",
+        "monthRange": "December - February",
+        "bedOccupancy": 88,
+        "medicalStaff": 372,
+        "suppliesConsumption": 95,
+        "equipmentUtilization": 87,
+        "icuBedOccupancy": 94,
+        "emergencyDailyCases": 525,
+        "patientsAdmitted": 4750,
+        "patientsDischarged": 4700,
+        "surgicalProcedures": 1680,
+        "outpatientVisits": 7300
+      }
+    },
+    "2025": {
+      "spring": {
+        "season": "Spring 2025",
+        "monthRange": "March - May",
+        "bedOccupancy": 72,
+        "medicalStaff": 330,
+        "suppliesConsumption": 70,
+        "equipmentUtilization": 65,
+        "icuBedOccupancy": 62,
+        "emergencyDailyCases": 390,
+        "patientsAdmitted": 3600,
+        "patientsDischarged": 3570,
+        "surgicalProcedures": 1310,
+        "outpatientVisits": 5900
+      },
+      "summer": {
+        "season": "Summer 2025",
+        "monthRange": "June - August",
+        "bedOccupancy": 85,
+        "medicalStaff": 322,
+        "suppliesConsumption": 78,
+        "equipmentUtilization": 72,
+        "icuBedOccupancy": 66,
+        "emergencyDailyCases": 430,
+        "patientsAdmitted": 4300,
+        "patientsDischarged": 4250,
+        "surgicalProcedures": 1550,
+        "outpatientVisits": 6600
+      },
+      "rainy": {
+        "season": "Rainy 2025 (Predicted)",
+        "monthRange": "September - November",
+        "bedOccupancy": 83,
+        "medicalStaff": 350,
+        "suppliesConsumption": 88,
+        "equipmentUtilization": 80,
+        "icuBedOccupancy": 82,
+        "emergencyDailyCases": 485,
+        "patientsAdmitted": 4250,
+        "patientsDischarged": 4200,
+        "surgicalProcedures": 1480,
+        "outpatientVisits": 6350
+      },
+      "fall": {
+        "season": "Fall 2025",
+        "monthRange": "September - November",
+        "bedOccupancy": 78,
+        "medicalStaff": 335,
+        "suppliesConsumption": 82,
+        "equipmentUtilization": 78,
+        "icuBedOccupancy": 84,
+        "emergencyDailyCases": 460,
+        "patientsAdmitted": 4000,
+        "patientsDischarged": 3950,
+        "surgicalProcedures": 1460,
+        "outpatientVisits": 6300
+      },
+      "winter": {
+        "season": "Winter 2025-2026 (Predicted)",
+        "monthRange": "December - February",
+        "bedOccupancy": 92,
+        "medicalStaff": 385,
+        "suppliesConsumption": 150,
+        "equipmentUtilization": 88,
+        "icuBedOccupancy": 95,
+        "emergencyDailyCases": 520,
+        "patientsAdmitted": 5100,
+        "patientsDischarged": 5050,
+        "surgicalProcedures": 1800,
+        "outpatientVisits": 7800
+      }
+    }
+  },
+  "departmentData": {
+    "cardiology": {
+      "staffCount": 35,
+      "avgBedOccupancy": 78,
+      "specializedEquipment": ["ECG Machines", "Defibrillators", "Cardiac Monitors", "Stress Test Equipment"],
+      "procedures2024": 1240
+    },
+    "orthopedics": {
+      "staffCount": 28,
+      "avgBedOccupancy": 72,
+      "specializedEquipment": ["X-ray Machines", "CT Scanners", "Surgical Equipment", "Rehabilitation Equipment"],
+      "procedures2024": 980
+    },
+    "neurology": {
+      "staffCount": 22,
+      "avgBedOccupancy": 85,
+      "specializedEquipment": ["EEG Machines", "MRI Scanner", "CT Scanner", "Neurological Testing Equipment"],
+      "procedures2024": 720
+    },
+    "pediatrics": {
+      "staffCount": 40,
+      "avgBedOccupancy": 88,
+      "specializedEquipment": ["Pediatric Monitors", "Incubators", "Pediatric Ventilators", "Child-Sized Equipment"],
+      "procedures2024": 2100
+    },
+    "icu": {
+      "staffCount": 45,
+      "avgBedOccupancy": 80,
+      "specializedEquipment": ["Ventilators", "Monitors", "Infusion Pumps", "Dialysis Equipment"],
+      "procedures2024": 1850
+    }
+  },
+  "staffDistribution": {
+    "doctors": 85,
+    "nurses": 180,
+    "paramedics": 60,
+    "technicians": 40,
+    "administrative": 20
+  },
+  "resourceAllocation": {
+    "spring": {
+      "bugdetAllocation": "$2.5M",
+      "maintenanceCost": "$180K",
+      "suppliesCost": "$350K"
+    },
+    "summer": {
+      "bugdetAllocation": "$2.7M",
+      "maintenanceCost": "$160K",
+      "suppliesCost": "$380K"
+    },
+    "fall": {
+      "bugdetAllocation": "$2.8M",
+      "maintenanceCost": "$200K",
+      "suppliesCost": "$420K"
+    },
+    "winter": {
+      "bugdetAllocation": "$3.2M",
+      "maintenanceCost": "$250K",
+      "suppliesCost": "$520K"
+    }
+  }
+}

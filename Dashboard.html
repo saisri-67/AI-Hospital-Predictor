@@ -1,0 +1,3523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teamsparks Hospital - Staff Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .hospital-logo-header {
+            font-size: 28px;
+        }
+
+        .hospital-title h1 {
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .hospital-title p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .logout-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Container */
+        .container {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: white;
+            border-right: 1px solid #e0e0e0;
+            padding: 20px 0;
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            left: 0;
+            top: 80px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin: 0;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: #333;
+            text-decoration: none;
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+            gap: 10px;
+        }
+
+        .sidebar-menu a:hover {
+            background-color: #f0f0f0;
+            border-left-color: #667eea;
+            color: #667eea;
+        }
+
+        .sidebar-menu a.active {
+            background-color: #f0f0f0;
+            border-left-color: #667eea;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* Alert System */
+        .alert-system {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+
+        .alert-system h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alerts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .alert-item {
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid;
+        }
+
+        .alert-critical {
+            background-color: #ffebee;
+            border-left-color: #d32f2f;
+        }
+
+        .alert-warning {
+            background-color: #fff3e0;
+            border-left-color: #f57c00;
+        }
+
+        .alert-info {
+            background-color: #e3f2fd;
+            border-left-color: #1976d2;
+        }
+
+        .alert-item h4 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .alert-item p {
+            font-size: 12px;
+            color: #666;
+            margin: 0;
+        }
+
+        /* Seasonal Tabs */
+        .season-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .season-tab {
+            padding: 8px 16px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            color: #666;
+        }
+
+        .season-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .season-tab:hover {
+            color: #667eea;
+        }
+
+        .season-spring {
+            color: #27ae60;
+        }
+
+        .season-spring.active {
+            border-bottom-color: #27ae60;
+            color: #27ae60;
+        }
+
+        .season-summer {
+            color: #f39c12;
+        }
+
+        .season-summer.active {
+            border-bottom-color: #f39c12;
+            color: #f39c12;
+        }
+
+        .season-fall {
+            color: #d35400;
+        }
+
+        .season-fall.active {
+            border-bottom-color: #d35400;
+            color: #d35400;
+        }
+
+        .season-rainy {
+            color: #4a90e2;
+        }
+
+        .season-rainy.active {
+            border-bottom-color: #4a90e2;
+            color: #4a90e2;
+        }
+
+        .season-winter {
+            color: #3498db;
+        }
+
+        .season-winter.active {
+            border-bottom-color: #3498db;
+            color: #3498db;
+        }
+
+        .alerts-seasonal {
+            display: none;
+        }
+
+        .alerts-seasonal.active {
+            display: block;
+        }
+
+        /* Reports Section */
+        #reportsSection {
+            background: transparent;
+            min-height: 500px;
+        }
+
+        #reportsSection.active {
+            display: block !important;
+        }
+
+        #reportsSection h3 {
+            margin-bottom: 30px;
+            color: #667eea;
+            font-size: 22px;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            margin-top: 20px;
+            display: block;
+        }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .progress-card {
+            background: white;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            border-left: 4px solid #667eea;
+        }
+
+        .progress-card h4 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .progress-bar {
+            height: 14px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar > span {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 0.6s ease;
+        }
+
+        .progress-value {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        /* Season-wise Data Visualization */
+        .season-wise-section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-top: 25px;
+        }
+
+        .season-wise-title {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .metric-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+            overflow-x: auto;
+        }
+
+        .metric-tab {
+            padding: 8px 16px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        .metric-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .metric-tab:hover {
+            color: #667eea;
+        }
+
+        .season-comparison-chart {
+            position: relative;
+            height: 350px;
+            margin-bottom: 25px;
+        }
+
+        .season-data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .season-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .season-card.spring {
+            border-left-color: #27ae60;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+        }
+
+        .season-card.summer {
+            border-left-color: #f39c12;
+            background: linear-gradient(135deg, #fffbf0 0%, #ffffff 100%);
+        }
+
+        .season-card.fall {
+            border-left-color: #d35400;
+            background: linear-gradient(135deg, #fff5f0 0%, #ffffff 100%);
+        }
+
+        .season-card.winter {
+            border-left-color: #3498db;
+            background: linear-gradient(135deg, #f0f8ff 0%, #ffffff 100%);
+        }
+
+        .season-card-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .year-comparison {
+            margin-bottom: 12px;
+        }
+
+        .year-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        .year-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .value-previous {
+            color: #95a5a6;
+        }
+
+        .value-predicted {
+            color: #27ae60;
+        }
+
+        .change-indicator {
+            display: inline-block;
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .change-increase {
+            background-color: #ffeaea;
+            color: #e74c3c;
+        }
+
+        .change-decrease {
+            background-color: #eafbe8;
+            color: #27ae60;
+        }
+
+        /* Progress Visualization with Predictions */
+        .progress-with-prediction {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-top: 25px;
+        }
+
+        .progress-with-prediction h4 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .progress-trend-chart {
+            position: relative;
+            height: 300px;
+            margin-bottom: 25px;
+        }
+
+        .progress-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .progress-metric-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .progress-metric-card.critical {
+            border-left-color: #e74c3c;
+            background: linear-gradient(135deg, #fffbfb 0%, #ffffff 100%);
+        }
+
+        .progress-metric-card.warning {
+            border-left-color: #f39c12;
+            background: linear-gradient(135deg, #fffbf0 0%, #ffffff 100%);
+        }
+
+        .progress-metric-card.success {
+            border-left-color: #27ae60;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+        }
+
+        .metric-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .metric-trend {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background-color: #f0f0f0;
+        }
+
+        .metric-trend.up {
+            background-color: #ffeaea;
+            color: #e74c3c;
+        }
+
+        .metric-trend.down {
+            background-color: #eafbe8;
+            color: #27ae60;
+        }
+
+        .metric-values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .value-box {
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+
+        .value-label {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .value-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .current-val {
+            color: #3498db;
+        }
+
+        .target-val {
+            color: #f39c12;
+        }
+
+        .predicted-val {
+            color: #27ae60;
+        }
+
+        .metric-progress-bar {
+            position: relative;
+            height: 24px;
+            background: #f0f0f0;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .metric-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            transition: width 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            color: white;
+            min-width: 25px;
+        }
+
+        .metric-progress-fill.critical {
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .metric-progress-fill.warning {
+            background: linear-gradient(90deg, #f39c12 0%, #e67e22 100%);
+        }
+
+        .metric-progress-fill.success {
+            background: linear-gradient(90deg, #27ae60 0%, #229954 100%);
+        }
+
+        .progress-detail-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .progress-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .progress-detail-item .value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Seasonal Visualization Section */
+        .seasonal-visualization-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            margin-top: 30px;
+        }
+
+        .seasonal-visualization-section h3 {
+            font-size: 20px;
+            color: #667eea;
+            margin-bottom: 25px;
+        }
+
+        .three-season-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .seasonal-vis-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e0e0e0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .seasonal-vis-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .seasonal-vis-header {
+            padding: 20px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .seasonal-vis-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .summer-header {
+            background: linear-gradient(135deg, #f39c12 0%, #f7dc6f 100%);
+        }
+
+        .winter-header {
+            background: linear-gradient(135deg, #3498db 0%, #5dade2 100%);
+        }
+
+        .rainy-header {
+            background: linear-gradient(135deg, #4a90e2 0%, #6bb3ff 100%);
+        }
+
+        .seasonal-badge {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .critical-badge {
+            background: rgba(231, 76, 60, 0.9);
+            color: white;
+        }
+
+        .warning-badge {
+            background: rgba(243, 156, 18, 0.9);
+            color: white;
+        }
+
+        .seasonal-vis-content {
+            padding: 20px;
+        }
+
+        .seasonal-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .metric-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 6px;
+            border-left: 3px solid #667eea;
+        }
+
+        .summer-vis .metric-item {
+            border-left-color: #f39c12;
+        }
+
+        .winter-vis .metric-item {
+            border-left-color: #3498db;
+        }
+
+        .rainy-vis .metric-item {
+            border-left-color: #4a90e2;
+        }
+
+        .metric-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .metric-value {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .metric-value.highlight {
+            color: #e74c3c;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .seasonal-chart-mini {
+            position: relative;
+            height: 80px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 10px;
+        }
+
+        .seasonal-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+        }
+
+        .critical-btn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .warning-btn {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        }
+
+        /* Year Comparison Section */
+        .year-comparison-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            margin-top: 30px;
+        }
+
+        .year-comparison-section h3 {
+            font-size: 20px;
+            color: #667eea;
+            margin-bottom: 25px;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 25px;
+        }
+
+        .comparison-card-viz {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e0e0e0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .comparison-card-viz:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .comparison-header {
+            padding: 18px 20px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-header h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .fevers-header {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .medication-header {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .staff-header {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        }
+
+        .comparison-content {
+            padding: 20px;
+        }
+
+        .year-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .year-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #667eea;
+            margin: 0 0 15px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .year-data {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .year-box {
+            flex: 1;
+            padding: 15px;
+            border-radius: 6px;
+            border: 2px solid #f0f0f0;
+        }
+
+        .prev-year {
+            background: #f8f9fa;
+            border-color: #ddd;
+        }
+
+        .pred-year {
+            background: #f0fdf4;
+            border-color: #c6e9c9;
+        }
+
+        .year-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .year-stat {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-name {
+            font-size: 12px;
+            color: #666;
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        .stat-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        .prev-year .stat-bar {
+            background: linear-gradient(90deg, #95a5a6 0%, #7f8c8d 100%);
+        }
+
+        .pred-year .stat-bar {
+            background: linear-gradient(90deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .stat-value.highlight-increase {
+            color: #e74c3c;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .arrow-icon {
+            font-size: 20px;
+            color: #667eea;
+            font-weight: 600;
+            margin-top: 25px;
+            text-align: center;
+            flex-shrink: 0;
+            width: 30px;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .year-data {
+                flex-direction: row;
+            }
+            .arrow-icon {
+                display: block;
+                margin-top: 5px;
+            }
+        }
+
+        .change-summary {
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .change-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .increase-badge {
+            background-color: #ffe4e4;
+            color: #e74c3c;
+        }
+
+        .decrease-badge {
+            background-color: #e4f4e4;
+            color: #27ae60;
+        }
+
+        .change-icon {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .mini-chart-container {
+            position: relative;
+            height: 120px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            padding: 10px;
+            margin-top: 15px;
+        }
+
+        /* 3-Day Requirements Section */
+        .three-day-requirements-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            margin-top: 30px;
+        }
+
+        .three-day-requirements-section h3 {
+            font-size: 20px;
+            color: #667eea;
+            margin-bottom: 25px;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 25px;
+        }
+
+        .requirement-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e0e0e0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .requirement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .requirement-header {
+            padding: 18px 20px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .requirement-header h4 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .winter-req .requirement-header {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .summer-req .requirement-header {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        }
+
+        .rainy-req .requirement-header {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+        }
+
+        .season-badge {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .critical-badge {
+            background: rgba(231, 76, 60, 0.4);
+        }
+
+        .warning-badge {
+            background: rgba(243, 156, 18, 0.4);
+        }
+
+        .requirement-content {
+            padding: 20px;
+        }
+
+        .requirement-item {
+            margin-bottom: 20px;
+        }
+
+        .requirement-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .requirement-item h5 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin: 0 0 10px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .requirement-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+            margin: 0;
+            text-align: justify;
+        }
+
+        /* Time Series Comparison Section */
+        .timeseries-comparison-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            margin-top: 30px;
+        }
+
+        .timeseries-comparison-section h3 {
+            font-size: 20px;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .timeseries-subtitle {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .timeseries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
+        }
+
+        .timeseries-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e0e0e0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .timeseries-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .timeseries-header {
+            padding: 16px 20px;
+            color: white;
+        }
+
+        .timeseries-header h4 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .equipment-ts-header {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .medication-ts-header {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        }
+
+        .staff-ts-header {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+        }
+
+        .timeseries-content {
+            padding: 20px;
+        }
+
+        .timeseries-content canvas {
+            max-height: 280px;
+            margin-bottom: 15px;
+        }
+
+        .chart-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .legend-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            margin-left: 250px;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h2 {
+            color: #667eea;
+            font-size: 24px;
+        }
+
+        /* Hospital Info Section */
+        .hospital-info-section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .hospital-info-section.active {
+            display: block;
+        }
+
+        .hospital-info-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 20px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-card h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.6;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+
+        .contact-info a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Section Visibility */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .welcome-section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        /* Dashboard Welcome - Sticky at top */
+        #dashboardWelcome {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .welcome-section h2 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .welcome-section p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* Season Buttons */
+        .season-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .season-btn {
+            padding: 10px 18px;
+            border: 2px solid;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .season-btn-summer {
+            border-color: #f39c12;
+            color: #f39c12;
+        }
+
+        .season-btn-summer:hover {
+            background-color: #fff8e1;
+            box-shadow: 0 2px 8px rgba(243, 156, 18, 0.3);
+        }
+
+        .season-btn-winter {
+            border-color: #3498db;
+            color: #3498db;
+        }
+
+        .season-btn-winter:hover {
+            background-color: #e3f2fd;
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+        }
+
+        .season-btn-rainy {
+            border-color: #4a90e2;
+            color: #4a90e2;
+        }
+
+        .season-btn-rainy:hover {
+            background-color: #e8f1ff;
+            box-shadow: 0 2px 8px rgba(74, 144, 226, 0.3);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .quick-actions h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .increase {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        /* Three Column Layout */
+        .three-column-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .season-column {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .season-header {
+            padding: 20px;
+            color: white;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .season-header h3 {
+            font-size: 20px;
+            margin: 0;
+        }
+
+        .season-summer-header {
+            background: linear-gradient(135deg, #f39c12 0%, #f7dc6f 100%);
+        }
+
+        .season-winter-header {
+            background: linear-gradient(135deg, #3498db 0%, #5dade2 100%);
+        }
+
+        .season-rainy-header {
+            background: linear-gradient(135deg, #4a90e2 0%, #6bb3ff 100%);
+        }
+
+        .comparison-card-simple {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .comparison-card-simple:last-child {
+            border-bottom: none;
+        }
+
+        .comparison-card-simple h4 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .comparison-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .comparison-item.highlight {
+            background: #fffacd;
+            font-weight: 600;
+        }
+
+        .comparison-item .label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .comparison-item .value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .comparison-item .last-year {
+            color: #999;
+        }
+
+        .comparison-item .present {
+            color: #27ae60;
+        }
+
+        .comparison-item .increase {
+            color: #e74c3c;
+        }
+
+        @media (max-width: 1200px) {
+            .three-column-layout {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .three-column-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Table */
+        .table-section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-section h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table thead {
+            background-color: #f5f5f5;
+        }
+
+        table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        table tbody tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-completed {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .header-right {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-left">
+            <div class="hospital-logo-header">🩺</div>
+            <div class="hospital-title">
+                <h1>Teamsparks Hospital</h1>
+                <p>Staff Dashboard</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <div>
+                    <p id="staffName" style="margin: 0; font-size: 14px;">Staff Member</p>
+                    <p id="staffId" style="margin: 0; font-size: 12px; opacity: 0.8;"></p>
+                </div>
+            </div>
+
+            <!-- Seasonal Comparison removed (undo) -->
+            <button class="logout-btn" onclick="handleLogout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" onclick="event.preventDefault(); showSection('dashboard')">📊 Dashboard</a></li>
+                <li><a href="SeasonalResources.html">📊 3-Yr Resources</a></li>
+                <li><a href="AIForecasting.html">🤖 AI Forecasting</a></li>
+                <li><a href="Settings.html">⚙️ Settings</a></li>
+                <li><a href="Support.html">❓ Support</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="content-section active">
+                <!-- Welcome Section - Only for Dashboard -->
+                <div class="welcome-section" id="dashboardWelcome">
+                    <h2>Welcome back, <span id="staffIdDisplay">Staff Member</span>! 👋</h2>
+                </div>
+                
+                <!-- Alert System with Seasonal Tabs -->
+                <div class="alert-system">
+                <h3>⚠️ System Alerts & Notifications (Seasonal)</h3>
+                
+                <!-- Season Tabs -->
+                <div class="season-tabs">
+                    <button class="season-tab season-winter active" onclick="showSeasonalAlerts('winter')">❄️ Winter (Current)</button>
+                    <button class="season-tab season-summer" onclick="showSeasonalAlerts('summer')">☀️ Summer</button>
+                    <button class="season-tab season-rainy" onclick="showSeasonalAlerts('rainy')">🌧️ Rainy</button>
+                </div>
+
+                <!-- Winter Alerts -->
+                <div id="winter-alerts" class="alerts-seasonal active">
+                    <div class="alerts-container">
+                        <div class="alert-item alert-critical">
+                            <h4>🚨 Critical: ICU Capacity (Winter)</h4>
+                            <p>Winter peak: ICU occupancy at 94%. Only 5 beds remaining. Respiratory surge expected.</p>
+                        </div>
+                        <div class="alert-item alert-critical">
+                            <h4>🚨 Respiratory Disease Surge</h4>
+                            <p>Influenza and pneumonia cases up 45% this season. Additional respiratory support needed.</p>
+                        </div>
+                        <div class="alert-item alert-warning">
+                            <h4>⚠️ Ventilator Supplies Low</h4>
+                            <p>Ventilator inventory at 55% capacity. Winter demand peaks Feb-Mar. Order urgently.</p>
+                        </div>
+                        <div class="alert-item alert-warning">
+                            <h4>❄️ Cold Weather Impact</h4>
+                            <p>Hypothermia and accident cases expected. Ensure emergency triage protocols active.</p>
+                        </div>
+                        <div class="alert-item alert-warning">
+                            <h4>⏰ Staff Fatigue (Winter Peak)</h4>
+                            <p>12-15 additional nurses needed daily. Current staff at 85% capacity.</p>
+                        </div>
+                        <div class="alert-item alert-info">
+                            <h4>ℹ️ Equipment Maintenance</h4>
+                            <p>Complete all preventive maintenance before peak season (next 2 weeks).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spring Alerts removed per request -->
+
+                <!-- Summer Alerts -->
+                <div id="summer-alerts" class="alerts-seasonal">
+                    <div class="alerts-container">
+                        <div class="alert-item alert-critical">
+                            <h4>🌡️ Heat-Related Illness Surge</h4>
+                            <p>Expected 30% increase in heat stroke and dehydration cases. Activate protocols.</p>
+                        </div>
+                        <div class="alert-item alert-warning">
+                            <h4>☀️ Heat Wave Alert</h4>
+                            <p>Summer temperatures peak in July-Aug. Prepare additional cooling beds.</p>
+                        </div>
+                        <div class="alert-item alert-warning">
+                            <h4>🏖️ Staffing Challenge</h4>
+                            <p>Summer vacations reduce staff by 15-20%. Arrange temporary coverage now.</p>
+                        </div>
+                        <div class="alert-item alert-warning">
+                            <h4>⚡ AC System Load</h4>
+                            <p>Peak temperatures increase cooling demand by 40%. Monitor system performance.</p>
+                        </div>
+                        <div class="alert-item alert-info">
+                            <h4>📋 Moderate Occupancy</h4>
+                            <p>Summer occupancy at 82-85%. Manageable workload with proper planning.</p>
+                        </div>
+                        <div class="alert-item alert-info">
+                            <h4>🚑 Trauma Increase</h4>
+                            <p>Summer activities cause more injuries. Ensure trauma department readiness.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fall Alerts removed per request -->
+
+                <!-- Rainy Season Alerts -->
+                <div id="rainy-alerts" class="alerts-seasonal">
+                    <div class="alerts-container">
+                        <div class="alert-item alert-critical">
+                            <h4>🌧️ Critical: Waterborne Disease Risk</h4>
+                            <p>Rainy season causes 40% increase in waterborne illnesses (cholera, dengue, typhoid).</p>
+                        </div>
+                        <div class="alert-item alert-critical">
+                            <h4>🦟 Vector-Borne Disease Surge</h4>
+                            <p>Dengue and malaria cases spike during monsoons. Activate disease control protocols.</p>
+                        </div>
+                        <div class="alert-item alert-warning">
+                            <h4>💧 Sanitation Alert</h4>
+                            <p>Ensure water purification systems operational. Contaminated water risk high.</p>
+                        </div>
+                        <div class="alert-item alert-warning">
+                            <h4>🦠 Infectious Disease Wing</h4>
+                            <p>Increase isolation beds by 25% for communicable disease management.</p>
+                        </div>
+                        <div class="alert-item alert-warning">
+                            <h4>🚑 Accident Surge</h4>
+                            <p>Rainy weather causes 30% more road accidents and trauma cases. Alert trauma team.</p>
+                        </div>
+                        <div class="alert-item alert-warning">
+                            <h4>⚡ Electrical Safety</h4>
+                            <p>Increased risk of electrical hazards. Check hospital electrical systems regularly.</p>
+                        </div>
+                        <div class="alert-item alert-info">
+                            <h4>🫧 Respiratory Issues</h4>
+                            <p>High humidity increases respiratory infections and asthma cases by 35%.</p>
+                        </div>
+                        <div class="alert-item alert-info">
+                            <h4>👨‍⚕️ Staffing for Monsoon</h4>
+                            <p>Staff absences increase 15-20% due to weather. Plan for reduced availability.</p>
+                        </div>
+                        <div class="alert-item alert-info">
+                            <h4>📦 Medication Stock</h4>
+                            <p>Stock antibiotics, antivirals, and antimalarial drugs (expected 50% increase in demand).</p>
+                        </div>
+                        <div class="alert-item alert-info">
+                            <h4>🧼 Hygiene Campaign</h4>
+                            <p>Initiate public hygiene awareness to reduce waterborne disease transmission.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Day Advance Requirements Section -->
+            <div class="three-day-requirements-section">
+                <h3 style="color: #667eea; margin-bottom: 25px;">📋 3-Day Advance Equipment & Medication Requirements</h3>
+                
+                <div class="requirements-grid">
+                    <!-- Winter Requirements -->
+                    <div class="requirement-card winter-req">
+                        <div class="requirement-header">
+                            <h4>❄️ Winter Season</h4>
+                            <span class="season-badge critical-badge">Active Now</span>
+                        </div>
+                        <div class="requirement-content">
+                            <div class="requirement-item">
+                                <h5>🏥 Critical Equipment Needed:</h5>
+                                <p class="requirement-text">For the next 3 days, the hospital must immediately procure 8 additional ventilators, 6 ICU monitoring systems, and 15 units of suction machines to handle the anticipated 45% surge in respiratory cases expected during winter peak season. Additionally, 12 portable oxygen concentrators and 4 dialysis machines are required within the 3-day window to manage the projected increase in critically ill patients.</p>
+                            </div>
+                            <div class="requirement-item">
+                                <h5>💊 Essential Medications Required:</h5>
+                                <p class="requirement-text">Stock urgently needed for the next 72 hours includes 5,000 units of broad-spectrum antibiotics (Azithromycin, Amoxicillin), 2,000 units of anti-fever medications (Paracetamol, Ibuprofen), 800 units of cough suppressants and mucolytics, 1,200 units of antihistamines for respiratory complications, and 600 units of corticosteroids for severe respiratory distress. Antiviral medications (Oseltamivir) at 400 units and anticoagulants at 300 units must be sourced immediately.</p>
+                            </div>
+                            <div class="requirement-item">
+                                <h5>👥 Staffing Requirement:</h5>
+                                <p class="requirement-text">At least 18 additional nurses and 5 respiratory therapists must be deployed within the next 24-48 hours to maintain 1:2 nurse-to-patient ratio in ICU beds, along with 3 additional doctors specializing in pulmonology and critical care medicine.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summer Requirements -->
+                    <div class="requirement-card summer-req">
+                        <div class="requirement-header">
+                            <h4>☀️ Summer Season</h4>
+                            <span class="season-badge warning-badge">Upcoming</span>
+                        </div>
+                        <div class="requirement-content">
+                            <div class="requirement-item">
+                                <h5>🏥 Essential Equipment for Summer Peak:</h5>
+                                <p class="requirement-text">During the summer season, the hospital will require 6 high-capacity air conditioning units, 10 cooling beds with temperature regulation systems, 8 IV fluid warming devices for heat stroke management, 12 continuous core temperature monitoring devices, and 5 advanced electrolyte replacement systems. Additionally, 15 portable fans with HEPA filters and 8 emergency cooling chambers must be readily available for heat-related emergency cases.</p>
+                            </div>
+                            <div class="requirement-item">
+                                <h5>💊 Summer-Specific Medications:</h5>
+                                <p class="requirement-text">For summer operations, stock requirements include 8,000 units of oral rehydration solutions (ORS packets), 4,500 units of electrolyte replacement injectables (Sodium chloride, Potassium), 3,000 units of anti-diarrheal medications, 2,500 units of pain relievers (for heat cramps and muscle pain), 1,800 units of antiemetics for nausea management, 1,200 units of antibiotics for waterborne diseases, and 600 units of sedatives for delirious patients in severe cases.</p>
+                            </div>
+                            <div class="requirement-item">
+                                <h5>👥 Summer Staffing Plan:</h5>
+                                <p class="requirement-text">A team of 25 additional nurses, 4 emergency medicine doctors, 2 toxicologists, and 8 nursing assistants will be assigned to emergency departments and wards. Air conditioning system technicians and water quality management staff must be on-site 24/7 for facility maintenance.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rainy Season Requirements -->
+                    <div class="requirement-card rainy-req">
+                        <div class="requirement-header">
+                            <h4>🌧️ Rainy Season</h4>
+                            <span class="season-badge warning-badge">Upcoming</span>
+                        </div>
+                        <div class="requirement-content">
+                            <div class="requirement-item">
+                                <h5>🏥 Rainy Season Critical Equipment:</h5>
+                                <p class="requirement-text">For rainy season operations within the next 72 hours, the hospital must secure 4 advanced water purification systems with backup filtration units, 6 isolation ward rooms with negative pressure systems, 8 portable blood culture analysis machines, 10 IV infusion pumps for antimalarial drug administration, and 12 trauma and orthopedic equipment sets for managing accident-related injuries. Additionally, 5 epidemiological surveillance monitoring systems for disease tracking and 8 sterilization chambers are essential.</p>
+                            </div>
+                            <div class="requirement-item">
+                                <h5>💊 Rainy Season Medication Stockpile:</h5>
+                                <p class="requirement-text">Essential medications for the rainy season include 12,000 units of antimalarial drugs (Artemether-Lumefantrine combination), 8,000 units of antibiotics targeting waterborne pathogens (Fluoroquinolones, Trimethoprim-Sulfonamides), 4,500 units of injectable antivirals for dengue management, 3,000 units of anthelmintic medications for parasitic infections, 2,500 units of anti-diarrheal agents, 2,000 units of respiratory antibiotics, 1,500 units of pain management drugs for trauma cases, and 1,000 units of antivirals for viral hepatitis prevention.</p>
+                            </div>
+                            <div class="requirement-item">
+                                <h5>👥 Rainy Season Staff Deployment:</h5>
+                                <p class="requirement-text">Deploy 30 nurses trained in infectious disease management, 5 epidemiologists, 4 infectious disease specialists, 6 emergency response paramedics, and 10 support staff for waste management and sanitation. Teams must work in 12-hour shift rotations to ensure 24/7 coverage in isolation wards and emergency departments handling communicable diseases.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time Series Comparison Section -->
+            <div class="timeseries-comparison-section">
+                <h3 style="color: #667eea; margin-bottom: 25px;">📈 Seasonal-based Equipment Requirement</h3>
+                <p class="timeseries-subtitle">Forecast tracking: Summer, Winter, Rainy</p>
+
+                <div class="timeseries-grid">
+                    <!-- Equipment Time Series -->
+                    <div class="timeseries-card">
+                        <div class="timeseries-header equipment-ts-header">
+                            <h4>🏥 Equipment Availability Over Time</h4>
+                        </div>
+                        <div class="timeseries-content">
+                            <canvas id="equipmentTimeSeriesChart"></canvas>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #3498db;"></span>
+                                    <span>Present Stock</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #e74c3c;"></span>
+                                    <span>Predicted Requirement</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medication Time Series -->
+                    <div class="timeseries-card">
+                        <div class="timeseries-header medication-ts-header">
+                            <h4>💊 Medication Stock Over Time</h4>
+                        </div>
+                        <div class="timeseries-content">
+                            <canvas id="medicationTimeSeriesChart"></canvas>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #27ae60;"></span>
+                                    <span>Current Stock</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #f39c12;"></span>
+                                    <span>Forecasted Demand</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Staff Time Series -->
+                    <div class="timeseries-card">
+                        <div class="timeseries-header staff-ts-header">
+                            <h4>👥 Staff Availability vs Requirement</h4>
+                        </div>
+                        <div class="timeseries-content">
+                            <canvas id="staffTimeSeriesChart"></canvas>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #9b59b6;"></span>
+                                    <span>Available Staff</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #e67e22;"></span>
+                                    <span>Projected Need</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Seasonal differences removed -->
+            </div>
+
+            <!-- Year Comparison Section -->
+            <div class="year-comparison-section">
+                <h3 style="color: #667eea; margin-bottom: 25px;">📊 Previous Year vs Predicted Year Comparison</h3>
+                
+                <div class="season-comparison-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px;">
+                    <!-- Summer Season -->
+                    <div style="background: linear-gradient(135deg, #fff5e1 0%, #fff9e6 100%); padding: 20px; border-radius: 10px; border-left: 5px solid #ff9800;">
+                        <h4 style="margin-top: 0; color: #ff9800;">☀️ Summer Season</h4>
+                        
+                        <div style="background: #fff; padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                            <div style="font-size: 12px; color: #666; margin-bottom: 4px;">Bed Occupancy</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2024:</span><br>
+                                    <span id="summer-bed-prev" style="font-size: 14px; font-weight: bold; color: #2c3e50;">84</span>%
+                                </div>
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2025 Pred:</span><br>
+                                    <span id="summer-bed-pred" style="font-size: 14px; font-weight: bold; color: #667eea;">85</span>%
+                                </div>
+                            </div>
+                            <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #eee;">
+                                <span style="font-size: 10px; color: #666;">Change: </span>
+                                <span id="summer-bed-change" style="font-size: 12px; font-weight: bold; color: #27ae60;">↑ +1.2%</span>
+                            </div>
+                        </div>
+
+                        <div style="background: #fff; padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                            <div style="font-size: 12px; color: #666; margin-bottom: 4px;">Medical Staff</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2024:</span><br>
+                                    <span id="summer-staff-prev" style="font-size: 14px; font-weight: bold; color: #2c3e50;">318</span>
+                                </div>
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2025 Pred:</span><br>
+                                    <span id="summer-staff-pred" style="font-size: 14px; font-weight: bold; color: #667eea;">322</span>
+                                </div>
+                            </div>
+                            <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #eee;">
+                                <span style="font-size: 10px; color: #666;">Change: </span>
+                                <span id="summer-staff-change" style="font-size: 12px; font-weight: bold; color: #27ae60;">↑ +1.3%</span>
+                            </div>
+                        </div>
+
+                        <div style="background: #fff; padding: 12px; border-radius: 6px;">
+                            <div style="font-size: 12px; color: #666; margin-bottom: 4px;">Emergency Cases/Day</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2024:</span><br>
+                                    <span id="summer-cases-prev" style="font-size: 14px; font-weight: bold; color: #2c3e50;">425</span>
+                                </div>
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2025 Pred:</span><br>
+                                    <span id="summer-cases-pred" style="font-size: 14px; font-weight: bold; color: #667eea;">430</span>
+                                </div>
+                            </div>
+                            <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #eee;">
+                                <span style="font-size: 10px; color: #666;">Change: </span>
+                                <span id="summer-cases-change" style="font-size: 12px; font-weight: bold; color: #e74c3c;">↑ +1.2%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Winter Season -->
+                    <div style="background: linear-gradient(135deg, #e3f2fd 0%, #f1f8fd 100%); padding: 20px; border-radius: 10px; border-left: 5px solid #2196f3;">
+                        <h4 style="margin-top: 0; color: #2196f3;">❄️ Winter Season</h4>
+                        
+                        <div style="background: #fff; padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                            <div style="font-size: 12px; color: #666; margin-bottom: 4px;">Bed Occupancy</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2024:</span><br>
+                                    <span id="winter-bed-prev" style="font-size: 14px; font-weight: bold; color: #2c3e50;">88</span>%
+                                </div>
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2025 Pred:</span><br>
+                                    <span id="winter-bed-pred" style="font-size: 14px; font-weight: bold; color: #667eea;">92</span>%
+                                </div>
+                            </div>
+                            <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #eee;">
+                                <span style="font-size: 10px; color: #666;">Change: </span>
+                                <span id="winter-bed-change" style="font-size: 12px; font-weight: bold; color: #27ae60;">↑ +4.5%</span>
+                            </div>
+                        </div>
+
+                        <div style="background: #fff; padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                            <div style="font-size: 12px; color: #666; margin-bottom: 4px;">Medical Staff</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2024:</span><br>
+                                    <span id="winter-staff-prev" style="font-size: 14px; font-weight: bold; color: #2c3e50;">372</span>
+                                </div>
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2025 Pred:</span><br>
+                                    <span id="winter-staff-pred" style="font-size: 14px; font-weight: bold; color: #667eea;">385</span>
+                                </div>
+                            </div>
+                            <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #eee;">
+                                <span style="font-size: 10px; color: #666;">Change: </span>
+                                <span id="winter-staff-change" style="font-size: 12px; font-weight: bold; color: #27ae60;">↑ +3.5%</span>
+                            </div>
+                        </div>
+
+                        <div style="background: #fff; padding: 12px; border-radius: 6px;">
+                            <div style="font-size: 12px; color: #666; margin-bottom: 4px;">Emergency Cases/Day</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2024:</span><br>
+                                    <span id="winter-cases-prev" style="font-size: 14px; font-weight: bold; color: #2c3e50;">525</span>
+                                </div>
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2025 Pred:</span><br>
+                                    <span id="winter-cases-pred" style="font-size: 14px; font-weight: bold; color: #667eea;">520</span>
+                                </div>
+                            </div>
+                            <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #eee;">
+                                <span style="font-size: 10px; color: #666;">Change: </span>
+                                <span id="winter-cases-change" style="font-size: 12px; font-weight: bold; color: #e74c3c;">↓ -1.0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rainy Season -->
+                    <div style="background: linear-gradient(135deg, #f3e5f5 0%, #faf5fc 100%); padding: 20px; border-radius: 10px; border-left: 5px solid #9c27b0;">
+                        <h4 style="margin-top: 0; color: #9c27b0;">🌧️ Rainy Season</h4>
+                        
+                        <div style="background: #fff; padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                            <div style="font-size: 12px; color: #666; margin-bottom: 4px;">Bed Occupancy</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2024:</span><br>
+                                    <span id="rainy-bed-prev" style="font-size: 14px; font-weight: bold; color: #2c3e50;">80</span>%
+                                </div>
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2025 Pred:</span><br>
+                                    <span id="rainy-bed-pred" style="font-size: 14px; font-weight: bold; color: #667eea;">83</span>%
+                                </div>
+                            </div>
+                            <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #eee;">
+                                <span style="font-size: 10px; color: #666;">Change: </span>
+                                <span id="rainy-bed-change" style="font-size: 12px; font-weight: bold; color: #27ae60;">↑ +3.8%</span>
+                            </div>
+                        </div>
+
+                        <div style="background: #fff; padding: 12px; border-radius: 6px; margin-bottom: 12px;">
+                            <div style="font-size: 12px; color: #666; margin-bottom: 4px;">Medical Staff</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2024:</span><br>
+                                    <span id="rainy-staff-prev" style="font-size: 14px; font-weight: bold; color: #2c3e50;">340</span>
+                                </div>
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2025 Pred:</span><br>
+                                    <span id="rainy-staff-pred" style="font-size: 14px; font-weight: bold; color: #667eea;">350</span>
+                                </div>
+                            </div>
+                            <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #eee;">
+                                <span style="font-size: 10px; color: #666;">Change: </span>
+                                <span id="rainy-staff-change" style="font-size: 12px; font-weight: bold; color: #27ae60;">↑ +2.9%</span>
+                            </div>
+                        </div>
+
+                        <div style="background: #fff; padding: 12px; border-radius: 6px;">
+                            <div style="font-size: 12px; color: #666; margin-bottom: 4px;">Emergency Cases/Day</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2024:</span><br>
+                                    <span id="rainy-cases-prev" style="font-size: 14px; font-weight: bold; color: #2c3e50;">465</span>
+                                </div>
+                                <div>
+                                    <span style="font-size: 10px; color: #999;">2025 Pred:</span><br>
+                                    <span id="rainy-cases-pred" style="font-size: 14px; font-weight: bold; color: #667eea;">485</span>
+                                </div>
+                            </div>
+                            <div style="margin-top: 6px; padding-top: 6px; border-top: 1px solid #eee;">
+                                <span style="font-size: 10px; color: #666;">Change: </span>
+                                <span id="rainy-cases-change" style="font-size: 12px; font-weight: bold; color: #e74c3c;">↑ +4.3%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <!-- Hospital Info Section -->
+                <!-- Progress Section -->
+                <div class="progress-section content-section" id="progressSection">
+                    <h3 style="color:#667eea; margin-bottom:8px;">📈 Progress</h3>
+                    <div class="progress-grid">
+                        <div class="progress-card">
+                            <h4>Bed Occupancy</h4>
+                            <div class="progress-bar" aria-hidden="true"><span id="prog-bed" style="width:72%"></span></div>
+                            <div class="progress-value">72% occupied</div>
+                        </div>
+
+                        <div class="progress-card">
+                            <h4>Staffing Coverage</h4>
+                            <div class="progress-bar" aria-hidden="true"><span id="prog-staff" style="width:88%"></span></div>
+                            <div class="progress-value">88% coverage</div>
+                        </div>
+
+                        <div class="progress-card">
+                            <h4>Supply Readiness</h4>
+                            <div class="progress-bar" aria-hidden="true"><span id="prog-supply" style="width:64%"></span></div>
+                            <div class="progress-value">64% stocked</div>
+                        </div>
+                    </div>
+
+                    <!-- Season-wise Data Visualization -->
+                    <div class="season-wise-section">
+                        <h4 class="season-wise-title">📊 Season-wise Data Comparison (Previous Year vs Predicted)</h4>
+                        
+                        <!-- Metric Tabs -->
+                        <div class="metric-tabs">
+                            <button class="metric-tab active" onclick="showSeasonWiseMetric('bed-occupancy')">🛏️ Bed Occupancy</button>
+                            <button class="metric-tab" onclick="showSeasonWiseMetric('icu-occupancy')">🏥 ICU Occupancy</button>
+                            <button class="metric-tab" onclick="showSeasonWiseMetric('medical-staff')">👥 Medical Staff</button>
+                            <button class="metric-tab" onclick="showSeasonWiseMetric('emergency-cases')">🚑 Emergency Cases</button>
+                            <button class="metric-tab" onclick="showSeasonWiseMetric('supplies-consumption')">📦 Supplies</button>
+                            <button class="metric-tab" onclick="showSeasonWiseMetric('surgical-procedures')">🔬 Surgical Procedures</button>
+                        </div>
+
+                        <!-- Chart Container -->
+                        <div class="season-comparison-chart">
+                            <canvas id="seasonWiseChart"></canvas>
+                        </div>
+
+                        <!-- Season Cards with Data -->
+                        <div class="season-data-grid">
+                            <div class="season-card spring">
+                                <div class="season-card-title">🌱 Spring (Mar-May)</div>
+                                <div class="year-comparison">
+                                    <div class="year-label">Previous Year (2024)</div>
+                                    <div class="year-value value-previous" id="spring-prev">--</div>
+                                </div>
+                                <div class="year-comparison">
+                                    <div class="year-label">Predicted (2025)</div>
+                                    <div class="year-value value-predicted" id="spring-pred">--</div>
+                                    <span class="change-indicator" id="spring-change">--</span>
+                                </div>
+                            </div>
+
+                            <div class="season-card summer">
+                                <div class="season-card-title">☀️ Summer (Jun-Aug)</div>
+                                <div class="year-comparison">
+                                    <div class="year-label">Previous Year (2024)</div>
+                                    <div class="year-value value-previous" id="summer-prev">--</div>
+                                </div>
+                                <div class="year-comparison">
+                                    <div class="year-label">Predicted (2025)</div>
+                                    <div class="year-value value-predicted" id="summer-pred">--</div>
+                                    <span class="change-indicator" id="summer-change">--</span>
+                                </div>
+                            </div>
+
+                            <div class="season-card fall">
+                                <div class="season-card-title">🍂 Fall (Sep-Nov)</div>
+                                <div class="year-comparison">
+                                    <div class="year-label">Previous Year (2024)</div>
+                                    <div class="year-value value-previous" id="fall-prev">--</div>
+                                </div>
+                                <div class="year-comparison">
+                                    <div class="year-label">Predicted (2025)</div>
+                                    <div class="year-value value-predicted" id="fall-pred">--</div>
+                                    <span class="change-indicator" id="fall-change">--</span>
+                                </div>
+                            </div>
+
+                            <div class="season-card winter">
+                                <div class="season-card-title">❄️ Winter (Dec-Feb)</div>
+                                <div class="year-comparison">
+                                    <div class="year-label">Previous Year (2024)</div>
+                                    <div class="year-value value-previous" id="winter-prev">--</div>
+                                </div>
+                                <div class="year-comparison">
+                                    <div class="year-label">Predicted (2025)</div>
+                                    <div class="year-value value-predicted" id="winter-pred">--</div>
+                                    <span class="change-indicator" id="winter-change">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress with Prediction Visualization -->
+                    <div class="progress-with-prediction">
+                        <h4>📊 Progress Tracking with Prediction</h4>
+                        <p style="color: #666; font-size: 13px; margin-bottom: 15px;">Historical data (2023-2024) and predicted metrics for 2025-2026</p>
+                        
+                        <!-- Progress Trend Chart -->
+                        <div class="progress-trend-chart">
+                            <canvas id="progressTrendChart"></canvas>
+                        </div>
+
+                        <!-- Progress Metrics Grid -->
+                        <div class="progress-metrics-grid">
+                            <div class="progress-metric-card">
+                                <div class="metric-name">
+                                    🛏️ Bed Occupancy
+                                    <span class="metric-trend up" id="bed-occ-trend">↑ Rising</span>
+                                </div>
+                                <div class="metric-values">
+                                    <div class="value-box">
+                                        <div class="value-label">Current</div>
+                                        <div class="value-number current-val" id="bed-occ-current">--</div>
+                                    </div>
+                                    <div class="value-box">
+                                        <div class="value-label">Target</div>
+                                        <div class="value-number target-val" id="bed-occ-target">85%</div>
+                                    </div>
+                                    <div class="value-box">
+                                        <div class="value-label">Predicted</div>
+                                        <div class="value-number predicted-val" id="bed-occ-predicted">--</div>
+                                    </div>
+                                </div>
+                                <div class="metric-progress-bar">
+                                    <div class="metric-progress-fill" id="bed-occ-fill" style="width: 65%;"></div>
+                                </div>
+                                <div class="progress-detail-row">
+                                    <span>Progress: <span class="value" id="bed-occ-progress">--</span></span>
+                                    <span>Gap: <span class="value" id="bed-occ-gap">--</span></span>
+                                </div>
+                            </div>
+
+                            <div class="progress-metric-card">
+                                <div class="metric-name">
+                                    👥 Medical Staff
+                                    <span class="metric-trend up" id="staff-trend">↑ Rising</span>
+                                </div>
+                                <div class="metric-values">
+                                    <div class="value-box">
+                                        <div class="value-label">Current</div>
+                                        <div class="value-number current-val" id="staff-current">--</div>
+                                    </div>
+                                    <div class="value-box">
+                                        <div class="value-label">Target</div>
+                                        <div class="value-number target-val" id="staff-target">350</div>
+                                    </div>
+                                    <div class="value-box">
+                                        <div class="value-label">Predicted</div>
+                                        <div class="value-number predicted-val" id="staff-predicted">--</div>
+                                    </div>
+                                </div>
+                                <div class="metric-progress-bar">
+                                    <div class="metric-progress-fill success" id="staff-fill" style="width: 70%;"></div>
+                                </div>
+                                <div class="progress-detail-row">
+                                    <span>Progress: <span class="value" id="staff-progress">--</span></span>
+                                    <span>Gap: <span class="value" id="staff-gap">--</span></span>
+                                </div>
+                            </div>
+
+                            <div class="progress-metric-card">
+                                <div class="metric-name">
+                                    📦 Supplies
+                                    <span class="metric-trend up" id="supplies-trend">↑ Rising</span>
+                                </div>
+                                <div class="metric-values">
+                                    <div class="value-box">
+                                        <div class="value-label">Current</div>
+                                        <div class="value-number current-val" id="supplies-current">--</div>
+                                    </div>
+                                    <div class="value-box">
+                                        <div class="value-label">Target</div>
+                                        <div class="value-number target-val" id="supplies-target">90%</div>
+                                    </div>
+                                    <div class="value-box">
+                                        <div class="value-label">Predicted</div>
+                                        <div class="value-number predicted-val" id="supplies-predicted">--</div>
+                                    </div>
+                                </div>
+                                <div class="metric-progress-bar">
+                                    <div class="metric-progress-fill warning" id="supplies-fill" style="width: 60%;"></div>
+                                </div>
+                                <div class="progress-detail-row">
+                                    <span>Progress: <span class="value" id="supplies-progress">--</span></span>
+                                    <span>Gap: <span class="value" id="supplies-gap">--</span></span>
+                                </div>
+                            </div>
+
+                            <div class="progress-metric-card">
+                                <div class="metric-name">
+                                    🏥 Equipment Utilization
+                                    <span class="metric-trend up" id="equipment-trend">↑ Rising</span>
+                                </div>
+                                <div class="metric-values">
+                                    <div class="value-box">
+                                        <div class="value-label">Current</div>
+                                        <div class="value-number current-val" id="equipment-current">--</div>
+                                    </div>
+                                    <div class="value-box">
+                                        <div class="value-label">Target</div>
+                                        <div class="value-number target-val" id="equipment-target">80%</div>
+                                    </div>
+                                    <div class="value-box">
+                                        <div class="value-label">Predicted</div>
+                                        <div class="value-number predicted-val" id="equipment-predicted">--</div>
+                                    </div>
+                                </div>
+                                <div class="metric-progress-bar">
+                                    <div class="metric-progress-fill" id="equipment-fill" style="width: 68%;"></div>
+                                </div>
+                                <div class="progress-detail-row">
+                                    <span>Progress: <span class="value" id="equipment-progress">--</span></span>
+                                    <span>Gap: <span class="value" id="equipment-gap">--</span></span>
+                                </div>
+                            </div>
+
+                            <div class="progress-metric-card critical">
+                                <div class="metric-name">
+                                    🚑 Emergency Cases
+                                    <span class="metric-trend up" id="emergency-trend">↑ Rising</span>
+                                </div>
+                                <div class="metric-values">
+                                    <div class="value-box">
+                                        <div class="value-label">Current</div>
+                                        <div class="value-number current-val" id="emergency-current">--</div>
+                                    </div>
+                                    <div class="value-box">
+                                        <div class="value-label">Average</div>
+                                        <div class="value-number target-val" id="emergency-target">450</div>
+                                    </div>
+                                    <div class="value-box">
+                                        <div class="value-label">Predicted</div>
+                                        <div class="value-number predicted-val" id="emergency-predicted">--</div>
+                                    </div>
+                                </div>
+                                <div class="metric-progress-bar">
+                                    <div class="metric-progress-fill critical" id="emergency-fill" style="width: 85%;"></div>
+                                </div>
+                                <div class="progress-detail-row">
+                                    <span>Progress: <span class="value" id="emergency-progress">--</span></span>
+                                    <span>Surge: <span class="value" id="emergency-gap">--</span></span>
+                                </div>
+                            </div>
+
+                            <div class="progress-metric-card success">
+                                <div class="metric-name">
+                                    📊 Patient Discharge Rate
+                                    <span class="metric-trend down" id="discharge-trend">↑ Improving</span>
+                                </div>
+                                <div class="metric-values">
+                                    <div class="value-box">
+                                        <div class="value-label">Current</div>
+                                        <div class="value-number current-val" id="discharge-current">--</div>
+                                    </div>
+                                    <div class="value-box">
+                                        <div class="value-label">Target</div>
+                                        <div class="value-number target-val" id="discharge-target">4800</div>
+                                    </div>
+                                    <div class="value-box">
+                                        <div class="value-label">Predicted</div>
+                                        <div class="value-number predicted-val" id="discharge-predicted">--</div>
+                                    </div>
+                                </div>
+                                <div class="metric-progress-bar">
+                                    <div class="metric-progress-fill success" id="discharge-fill" style="width: 78%;"></div>
+                                </div>
+                                <div class="progress-detail-row">
+                                    <span>Progress: <span class="value" id="discharge-progress">--</span></span>
+                                    <span>Capacity: <span class="value" id="discharge-gap">--</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            <div class="hospital-info-section" id="hospitalInfoSection">
+                <h3>🏥 Hospital Information & Support</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h4>📞 Hospital Contact</h4>
+                        <p><strong>Hospital Name:</strong> Teamsparks Hospital</p>
+                        <p><strong>Main Line:</strong> +1 (555) 234-5678</p>
+                        <p><strong>Emergency:</strong> +1 (555) 234-5679</p>
+                        <div class="contact-info">
+                            <p><a href="tel:+15552345678">Call Now</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>📍 Hospital Address</h4>
+                        <p><strong>Main Campus:</strong></p>
+                        <p>123 Healthcare Avenue<br>Medical City, MC 45678</p>
+                        <p><strong>Hours:</strong> 24/7 Emergency Services</p>
+                        <p><strong>General:</strong> 6:00 AM - 8:00 PM</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>🌐 Online Support</h4>
+                        <p><strong>Email:</strong> support@teamsparks-hospital.com</p>
+                        <p><strong>Website:</strong> www.teamsparks-hospital.com</p>
+                        <div class="contact-info">
+                            <p><a href="mailto:support@teamsparks-hospital.com">Send Email</a> | <a href="https://www.teamsparks-hospital.com" target="_blank">Visit Website</a></p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>👥 Staff Support Services</h4>
+                        <p><strong>HR Department:</strong> hr@teamsparks-hospital.com</p>
+                        <p><strong>IT Helpdesk:</strong> +1 (555) 234-5680</p>
+                        <p><strong>Employee Assistance:</strong> +1 (555) 234-5681</p>
+                        <p><strong>Benefits Line:</strong> +1 (555) 234-5682</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>⏰ Department Hours</h4>
+                        <p><strong>Emergency:</strong> 24/7</p>
+                        <p><strong>Surgery:</strong> 7:00 AM - 10:00 PM</p>
+                        <p><strong>Outpatient:</strong> 8:00 AM - 6:00 PM</p>
+                        <p><strong>ICU:</strong> 24/7</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>📋 Quick Links</h4>
+                        <p><strong>Staff Portal:</strong> portal.teamsparks-hospital.com</p>
+                        <p><strong>Training Center:</strong> training.teamsparks-hospital.com</p>
+                        <p><strong>Resource Library:</strong> resources.teamsparks-hospital.com</p>
+                        <div class="contact-info">
+                            <p><a href="#" onclick="alert('Accessing staff portal...')">Access Portal</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reportsSection" class="content-section">
+                <h3 style="margin-bottom: 30px; color: #667eea; font-size: 22px;">📊 Seasonal Resource Comparison (Last Year vs Present)</h3>
+                
+                <!-- Three Column Layout -->
+                <div class="three-column-layout">
+                    <!-- Summer Column -->
+                    <div class="season-column">
+                        <div class="season-header season-summer-header">
+                            <h3>☀️ Summer</h3>
+                        </div>
+                        <div class="comparison-card-simple">
+                            <h4>💊 Medication Usage</h4>
+                            <div class="comparison-item">
+                                <span class="label">Last Year:</span>
+                                <span class="value last-year">4,250 units</span>
+                            </div>
+                            <div class="comparison-item">
+                                <span class="label">Present:</span>
+                                <span class="value present">5,125 units</span>
+                            </div>
+                            <div class="comparison-item highlight">
+                                <span class="label">Change:</span>
+                                <span class="value increase">↑ 20.6%</span>
+                            </div>
+                        </div>
+                        <div class="comparison-card-simple">
+                            <h4>👥 Medical Staff</h4>
+                            <div class="comparison-item">
+                                <span class="label">Last Year:</span>
+                                <span class="value last-year">315 staff</span>
+                            </div>
+                            <div class="comparison-item">
+                                <span class="label">Present:</span>
+                                <span class="value present">340 staff</span>
+                            </div>
+                            <div class="comparison-item highlight">
+                                <span class="label">Change:</span>
+                                <span class="value increase">↑ 7.9%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Winter Column -->
+                    <div class="season-column">
+                        <div class="season-header season-winter-header">
+                            <h3>❄️ Winter</h3>
+                        </div>
+                        <div class="comparison-card-simple">
+                            <h4>💊 Medication Usage</h4>
+                            <div class="comparison-item">
+                                <span class="label">Last Year:</span>
+                                <span class="value last-year">6,850 units</span>
+                            </div>
+                            <div class="comparison-item">
+                                <span class="label">Present:</span>
+                                <span class="value present">7,920 units</span>
+                            </div>
+                            <div class="comparison-item highlight">
+                                <span class="label">Change:</span>
+                                <span class="value increase">↑ 15.6%</span>
+                            </div>
+                        </div>
+                        <div class="comparison-card-simple">
+                            <h4>👥 Medical Staff</h4>
+                            <div class="comparison-item">
+                                <span class="label">Last Year:</span>
+                                <span class="value last-year">365 staff</span>
+                            </div>
+                            <div class="comparison-item">
+                                <span class="label">Present:</span>
+                                <span class="value present">385 staff</span>
+                            </div>
+                            <div class="comparison-item highlight">
+                                <span class="label">Change:</span>
+                                <span class="value increase">↑ 5.5%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Rainy Column -->
+                    <div class="season-column">
+                        <div class="season-header season-rainy-header">
+                            <h3>🌧️ Rainy</h3>
+                        </div>
+                        <div class="comparison-card-simple">
+                            <h4>💊 Medication Usage</h4>
+                            <div class="comparison-item">
+                                <span class="label">Last Year:</span>
+                                <span class="value last-year">5,600 units</span>
+                            </div>
+                            <div class="comparison-item">
+                                <span class="label">Present:</span>
+                                <span class="value present">7,280 units</span>
+                            </div>
+                            <div class="comparison-item highlight">
+                                <span class="label">Change:</span>
+                                <span class="value increase">↑ 29.9%</span>
+                            </div>
+                        </div>
+                        <div class="comparison-card-simple">
+                            <h4>👥 Medical Staff</h4>
+                            <div class="comparison-item">
+                                <span class="label">Last Year:</span>
+                                <span class="value last-year">340 staff</span>
+                            </div>
+                            <div class="comparison-item">
+                                <span class="label">Present:</span>
+                                <span class="value present">375 staff</span>
+                            </div>
+                            <div class="comparison-item highlight">
+                                <span class="label">Change:</span>
+                                <span class="value increase">↑ 10.3%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load staff information from localStorage
+        function loadStaffInfo() {
+            const staffId = localStorage.getItem('staffId') || 'Staff-001';
+            document.getElementById('staffId').textContent = 'ID: ' + staffId;
+            document.getElementById('staffName').textContent = 'Dr. ' + staffId;
+            document.getElementById('welcomeName').textContent = 'Dr. ' + staffId;
+            // Update dashboard welcome with just staff ID
+            document.getElementById('staffIdDisplay').textContent = staffId;
+        }
+
+        // Show seasonal alerts
+        function showSeasonalAlerts(season) {
+            // Hide all alerts
+            document.querySelectorAll('.alerts-seasonal').forEach(alert => {
+                alert.classList.remove('active');
+            });
+            
+            // Show selected season
+            const seasonElement = document.getElementById(season + '-alerts');
+            if (seasonElement) {
+                seasonElement.classList.add('active');
+            }
+            
+            // Update active tab
+            document.querySelectorAll('.season-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Show seasonal comparison
+        function showComparison(season) {
+            // Hide all comparison data
+            document.querySelectorAll('.comparison-data').forEach(data => {
+                data.classList.remove('active');
+            });
+            
+            // Show selected season
+            const comparisonElement = document.getElementById(season + '-comparison');
+            if (comparisonElement) {
+                comparisonElement.classList.add('active');
+            }
+            
+            // Update active button
+            document.querySelectorAll('.comparison-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Show different sections
+        function showSection(section) {
+            // Hide all content sections
+            document.querySelectorAll('.content-section').forEach(el => {
+                el.classList.remove('active');
+            });
+            document.getElementById('hospitalInfoSection').classList.remove('active');
+
+            // Show selected section
+            if (section === 'dashboard') {
+                document.getElementById('dashboardSection').classList.add('active');
+            } else if (section === 'reports') {
+                document.getElementById('reportsSection').classList.add('active');
+            } else if (section === 'progress') {
+                document.getElementById('progressSection').classList.add('active');
+            } else if (section === 'support') {
+                document.getElementById('hospitalInfoSection').classList.add('active');
+            }
+            
+            // Update active menu item
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+                // Find and activate the correct link
+                if (section === 'dashboard' && link.textContent.includes('Dashboard')) {
+                    link.classList.add('active');
+                } else if (section === 'reports' && link.textContent.includes('Reports')) {
+                    link.classList.add('active');
+                } else if (section === 'progress' && link.textContent.includes('Progress')) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Handle logout
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('staffId');
+                alert('You have been logged out successfully!');
+                window.location.href = 'index.html';
+            }
+        }
+
+        // Initialize dashboard
+        window.addEventListener('DOMContentLoaded', () => {
+            loadStaffInfo();
+        });
+
+        // Update time logged every hour
+        function updateTimeLogged() {
+            const hour = new Date().getHours();
+            document.getElementById('timeLogged').textContent = hour + 'h';
+        }
+
+        // Update stats periodically
+        setInterval(updateTimeLogged, 3600000);
+
+        // Initialize Seasonal Trends Chart
+        window.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('seasonalTrendChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Spring', 'Summer', 'Fall', 'Winter', 'Rainy', 'Spring (Next)'],
+                        datasets: [
+                            {
+                                label: '📊 Medication Usage (Previous Year)',
+                                data: [3200, 3800, 4100, 6850, 5600, 3400],
+                                borderColor: '#95a5a6',
+                                backgroundColor: 'rgba(149, 165, 166, 0.1)',
+                                borderWidth: 3,
+                                tension: 0.4,
+                                fill: true,
+                                pointRadius: 5,
+                                pointBackgroundColor: '#95a5a6',
+                                pointBorderColor: '#fff',
+                                pointBorderWidth: 2
+                            },
+                            {
+                                label: '📊 Medication Usage (Predicted)',
+                                data: [3500, 4500, 5200, 8500, 7800, 3800],
+                                borderColor: '#27ae60',
+                                backgroundColor: 'rgba(39, 174, 96, 0.1)',
+                                borderWidth: 3,
+                                tension: 0.4,
+                                fill: true,
+                                pointRadius: 5,
+                                pointBackgroundColor: '#27ae60',
+                                pointBorderColor: '#fff',
+                                pointBorderWidth: 2
+                            },
+                            {
+                                label: '👥 Medical Staff (Previous Year)',
+                                data: [250, 280, 300, 365, 340, 260],
+                                borderColor: '#3498db',
+                                backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                                borderWidth: 3,
+                                tension: 0.4,
+                                fill: true,
+                                pointRadius: 5,
+                                pointBackgroundColor: '#3498db',
+                                pointBorderColor: '#fff',
+                                pointBorderWidth: 2
+                            },
+                            {
+                                label: '👥 Medical Staff (Predicted)',
+                                data: [280, 320, 340, 420, 395, 290],
+                                borderColor: '#e74c3c',
+                                backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                                borderWidth: 3,
+                                tension: 0.4,
+                                fill: true,
+                                pointRadius: 5,
+                                pointBackgroundColor: '#e74c3c',
+                                pointBorderColor: '#fff',
+                                pointBorderWidth: 2
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    font: {
+                                        size: 12,
+                                        weight: 'bold'
+                                    },
+                                    padding: 15,
+                                    usePointStyle: true,
+                                    color: '#333'
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                                padding: 12,
+                                titleFont: { size: 13, weight: 'bold' },
+                                bodyFont: { size: 12 },
+                                borderColor: '#667eea',
+                                borderWidth: 1
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                ticks: {
+                                    font: { size: 11 },
+                                    color: '#666'
+                                },
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)',
+                                    drawBorder: false
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    font: { size: 11 },
+                                    color: '#666'
+                                },
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+
+        // Season-wise Data Visualization
+        let hospitalData = null;
+        let seasonWiseChart = null;
+        let currentMetric = 'bed-occupancy';
+
+        // Populate seasonal comparison data
+        function populateSeasonComparison() {
+            if (!hospitalData) return;
+
+            const seasons = ['summer', 'winter', 'rainy'];
+
+            seasons.forEach(season => {
+                try {
+                    // Bed Occupancy (in %)
+                    const bedPrev = hospitalData.seasonalData['2024'][season]?.bedOccupancy ?? 0;
+                    const bedPred = hospitalData.seasonalData['2025'][season]?.bedOccupancy ?? 0;
+                    const bedChange = ((bedPred - bedPrev) / bedPrev * 100).toFixed(1);
+                    
+                    document.getElementById(season + '-bed-prev').textContent = bedPrev;
+                    document.getElementById(season + '-bed-pred').textContent = bedPred;
+                    document.getElementById(season + '-bed-change').textContent = (bedChange >= 0 ? '↑ +' : '↓ ') + Math.abs(bedChange) + '%';
+
+                    // Medical Staff (count)
+                    const staffPrev = hospitalData.seasonalData['2024'][season]?.medicalStaff ?? 0;
+                    const staffPred = hospitalData.seasonalData['2025'][season]?.medicalStaff ?? 0;
+                    const staffChange = ((staffPred - staffPrev) / staffPrev * 100).toFixed(1);
+                    
+                    document.getElementById(season + '-staff-prev').textContent = staffPrev;
+                    document.getElementById(season + '-staff-pred').textContent = staffPred;
+                    document.getElementById(season + '-staff-change').textContent = (staffChange >= 0 ? '↑ +' : '↓ ') + Math.abs(staffChange) + '%';
+
+                    // Emergency Cases (daily average)
+                    const casesPrev = hospitalData.seasonalData['2024'][season]?.emergencyDailyCases ?? 0;
+                    const casesPred = hospitalData.seasonalData['2025'][season]?.emergencyDailyCases ?? 0;
+                    const casesChange = ((casesPred - casesPrev) / casesPrev * 100).toFixed(1);
+                    
+                    document.getElementById(season + '-cases-prev').textContent = casesPrev;
+                    document.getElementById(season + '-cases-pred').textContent = casesPred;
+                    document.getElementById(season + '-cases-change').textContent = (casesChange >= 0 ? '↑ +' : '↓ ') + Math.abs(casesChange) + '%';
+                } catch (error) {
+                    console.error('Error populating ' + season + ' data:', error);
+                }
+            });
+        }
+
+        // Load hospital data from JSON file
+        function loadHospitalData() {
+            fetch('hospitalData.json')
+                .then(response => response.json())
+                .then(data => {
+                    hospitalData = data;
+                    // Initialize with default metric
+                    showSeasonWiseMetric('bed-occupancy');
+                    // Populate seasonal comparison
+                    populateSeasonComparison();
+                })
+                .catch(error => console.error('Error loading hospital data:', error));
+        }
+
+        // Get metric key from seasonal data
+        function getMetricData(year, metric) {
+            const metrics = {
+                'bed-occupancy': 'bedOccupancy',
+                'icu-occupancy': 'icuBedOccupancy',
+                'medical-staff': 'medicalStaff',
+                'emergency-cases': 'emergencyDailyCases',
+                'supplies-consumption': 'suppliesConsumption',
+                'surgical-procedures': 'surgicalProcedures'
+            };
+            
+            const key = metrics[metric];
+            const seasons = ['spring', 'summer', 'fall', 'winter'];
+            const data = [];
+            
+            seasons.forEach(season => {
+                const value = hospitalData.seasonalData[year][season][key];
+                data.push(value);
+            });
+            
+            return data;
+        }
+
+        // Get metric label
+        function getMetricLabel(metric, yearLabel) {
+            const labels = {
+                'bed-occupancy': 'Bed Occupancy (%)',
+                'icu-occupancy': 'ICU Occupancy (%)',
+                'medical-staff': 'Medical Staff (count)',
+                'emergency-cases': 'Emergency Cases (daily)',
+                'supplies-consumption': 'Supplies Consumption (%)',
+                'surgical-procedures': 'Surgical Procedures'
+            };
+            
+            return labels[metric] + ' - ' + yearLabel;
+        }
+
+        // Show specific season-wise metric
+        function showSeasonWiseMetric(metric) {
+            if (!hospitalData) return;
+            
+            currentMetric = metric;
+            
+            // Update active tab
+            document.querySelectorAll('.metric-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Get data for both years
+            const data2024 = getMetricData(2024, metric);
+            const data2025 = getMetricData(2025, metric);
+            const seasons = ['Spring', 'Summer', 'Fall', 'Winter'];
+            
+            // Update season cards
+            updateSeasonCards(metric, data2024, data2025);
+            
+            // Create or update chart
+            const ctx = document.getElementById('seasonWiseChart');
+            if (ctx) {
+                if (seasonWiseChart) {
+                    seasonWiseChart.destroy();
+                }
+                
+                seasonWiseChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: seasons,
+                        datasets: [
+                            {
+                                label: getMetricLabel(metric, '2024 (Previous)'),
+                                data: data2024,
+                                backgroundColor: 'rgba(149, 165, 166, 0.6)',
+                                borderColor: '#95a5a6',
+                                borderWidth: 2,
+                                borderRadius: 5,
+                                hoverBackgroundColor: '#95a5a6'
+                            },
+                            {
+                                label: getMetricLabel(metric, '2025 (Predicted)'),
+                                data: data2025,
+                                backgroundColor: 'rgba(39, 174, 96, 0.6)',
+                                borderColor: '#27ae60',
+                                borderWidth: 2,
+                                borderRadius: 5,
+                                hoverBackgroundColor: '#27ae60'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    font: {
+                                        size: 12,
+                                        weight: 'bold'
+                                    },
+                                    padding: 15,
+                                    usePointStyle: true,
+                                    color: '#333'
+                                }
+                            },
+                            tooltip: {
+                                backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                                padding: 12,
+                                titleFont: { size: 13, weight: 'bold' },
+                                bodyFont: { size: 12 },
+                                borderColor: '#667eea',
+                                borderWidth: 1,
+                                callbacks: {
+                                    afterLabel: function(context) {
+                                        if (context.datasetIndex === 1) {
+                                            const diff = context.parsed.y - data2024[context.dataIndex];
+                                            const percent = ((diff / data2024[context.dataIndex]) * 100).toFixed(1);
+                                            return 'Change: ' + (diff > 0 ? '↑ +' : '↓ ') + diff.toFixed(1) + ' (' + percent + '%)';
+                                        }
+                                        return '';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    font: { size: 11 },
+                                    color: '#666'
+                                },
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)',
+                                    drawBorder: false
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    font: { size: 11 },
+                                    color: '#666'
+                                },
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Update season cards with data
+        function updateSeasonCards(metric, data2024, data2025) {
+            const seasons = ['spring', 'summer', 'fall', 'winter'];
+            
+            seasons.forEach((season, index) => {
+                const prev = data2024[index];
+                const pred = data2025[index];
+                const change = pred - prev;
+                const percentChange = ((change / prev) * 100).toFixed(1);
+                
+                const prevElement = document.getElementById(season + '-prev');
+                const predElement = document.getElementById(season + '-pred');
+                const changeElement = document.getElementById(season + '-change');
+                
+                if (prevElement) {
+                    prevElement.textContent = prev.toFixed(metric.includes('bed') || metric.includes('icu') || metric.includes('supplies') ? 0 : 0);
+                }
+                if (predElement) {
+                    predElement.textContent = pred.toFixed(metric.includes('bed') || metric.includes('icu') || metric.includes('supplies') ? 0 : 0);
+                }
+                if (changeElement) {
+                    const isIncrease = change > 0;
+                    changeElement.className = 'change-indicator ' + (isIncrease ? 'change-increase' : 'change-decrease');
+                    changeElement.textContent = (isIncrease ? '↑ +' : '↓ ') + Math.abs(change).toFixed(1) + ' (' + Math.abs(percentChange) + '%)';
+                }
+            });
+        }
+
+        // Initialize Comparison Charts for Fevers, Medication, and Staff
+        function initializeComparisonCharts() {
+            // Fevers Chart
+            const feversCtx = document.getElementById('feversChart');
+            if (feversCtx) {
+                new Chart(feversCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Respiratory', 'Flu', 'Pneumonia'],
+                        datasets: [
+                            {
+                                label: '2024 (Previous)',
+                                data: [850, 620, 340],
+                                backgroundColor: '#95a5a6',
+                                borderRadius: 4,
+                                borderSkipped: false,
+                            },
+                            {
+                                label: '2026 (Predicted)',
+                                data: [1235, 898, 495],
+                                backgroundColor: '#e74c3c',
+                                borderRadius: 4,
+                                borderSkipped: false,
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: { font: { size: 11 }, usePointStyle: true, boxWidth: 8 }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { drawBorder: false, color: 'rgba(0,0,0,0.05)' },
+                                ticks: { font: { size: 10 } }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { size: 10 } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Medication Chart
+            const medicationCtx = document.getElementById('medicationChart');
+            if (medicationCtx) {
+                new Chart(medicationCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Antibiotics', 'Antimalarial', 'Antivirals'],
+                        datasets: [
+                            {
+                                label: '2024 (Previous)',
+                                data: [12400, 3800, 2100],
+                                backgroundColor: '#95a5a6',
+                                borderRadius: 4,
+                                borderSkipped: false,
+                            },
+                            {
+                                label: '2026 (Predicted)',
+                                data: [18600, 5700, 3150],
+                                backgroundColor: '#3498db',
+                                borderRadius: 4,
+                                borderSkipped: false,
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: { font: { size: 11 }, usePointStyle: true, boxWidth: 8 }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { drawBorder: false, color: 'rgba(0,0,0,0.05)' },
+                                ticks: { font: { size: 10 } }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { size: 10 } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Staff Chart
+            const staffCtx = document.getElementById('staffChart');
+            if (staffCtx) {
+                new Chart(staffCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Nurses', 'Doctors', 'Support Staff'],
+                        datasets: [
+                            {
+                                label: '2024 (Previous)',
+                                data: [145, 62, 89],
+                                backgroundColor: '#95a5a6',
+                                borderRadius: 4,
+                                borderSkipped: false,
+                            },
+                            {
+                                label: '2026 (Predicted)',
+                                data: [167, 71, 103],
+                                backgroundColor: '#27ae60',
+                                borderRadius: 4,
+                                borderSkipped: false,
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: { font: { size: 11 }, usePointStyle: true, boxWidth: 8 }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { drawBorder: false, color: 'rgba(0,0,0,0.05)' },
+                                ticks: { font: { size: 10 } }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { size: 10 } }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Initialize Time Series Charts
+        function initializeTimeSeriesCharts() {
+            // Equipment Time Series Chart
+            const equipmentCtx = document.getElementById('equipmentTimeSeriesChart');
+            if (equipmentCtx) {
+                new Chart(equipmentCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Summer', 'Winter', 'Rainy'],
+                        datasets: [
+                            {
+                                label: 'Present Stock (%)',
+                                data: [48, 58, 62],
+                                borderColor: '#3498db',
+                                backgroundColor: 'rgba(52, 152, 219, 0.05)',
+                                borderWidth: 3,
+                                fill: true,
+                                tension: 0.4,
+                                pointRadius: 6,
+                                pointBackgroundColor: '#3498db',
+                                pointBorderColor: '#fff',
+                                pointBorderWidth: 2
+                            },
+                            {
+                                label: 'Predicted Requirement (%)',
+                                data: [88, 82, 92],
+                                borderColor: '#e74c3c',
+                                backgroundColor: 'rgba(231, 76, 60, 0.05)',
+                                borderWidth: 3,
+                                fill: true,
+                                tension: 0.4,
+                                pointRadius: 6,
+                                pointBackgroundColor: '#e74c3c',
+                                pointBorderColor: '#fff',
+                                pointBorderWidth: 2,
+                                borderDash: [5, 5]
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    font: { size: 11, weight: 'bold' },
+                                    usePointStyle: true,
+                                    padding: 15
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: { font: { size: 11 }, callback: function(value) { return value + '%'; } },
+                                grid: { drawBorder: false, color: 'rgba(0,0,0,0.05)' }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { size: 11 } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Medication Time Series Chart
+            const medicationCtx = document.getElementById('medicationTimeSeriesChart');
+            if (medicationCtx) {
+                new Chart(medicationCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Summer', 'Winter', 'Rainy'],
+                        datasets: [
+                            {
+                                label: 'Current Stock (1000 units)',
+                                data: [32, 40, 38],
+                                borderColor: '#27ae60',
+                                backgroundColor: 'rgba(39, 174, 96, 0.05)',
+                                borderWidth: 3,
+                                fill: true,
+                                tension: 0.4,
+                                pointRadius: 6,
+                                pointBackgroundColor: '#27ae60',
+                                pointBorderColor: '#fff',
+                                pointBorderWidth: 2
+                            },
+                            {
+                                label: 'Forecasted Demand (1000 units)',
+                                data: [52, 55, 68],
+                                borderColor: '#f39c12',
+                                backgroundColor: 'rgba(243, 156, 18, 0.05)',
+                                borderWidth: 3,
+                                fill: true,
+                                tension: 0.4,
+                                pointRadius: 6,
+                                pointBackgroundColor: '#f39c12',
+                                pointBorderColor: '#fff',
+                                pointBorderWidth: 2,
+                                borderDash: [5, 5]
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    font: { size: 11, weight: 'bold' },
+                                    usePointStyle: true,
+                                    padding: 15
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { font: { size: 11 } },
+                                grid: { drawBorder: false, color: 'rgba(0,0,0,0.05)' }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { size: 11 } }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Staff Time Series Chart
+            const staffCtx = document.getElementById('staffTimeSeriesChart');
+            if (staffCtx) {
+                new Chart(staffCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Summer', 'Winter', 'Rainy'],
+                        datasets: [
+                            {
+                                label: 'Available Staff (Count)',
+                                data: [290, 300, 305],
+                                borderColor: '#9b59b6',
+                                backgroundColor: 'rgba(155, 89, 182, 0.05)',
+                                borderWidth: 3,
+                                fill: true,
+                                tension: 0.4,
+                                pointRadius: 6,
+                                pointBackgroundColor: '#9b59b6',
+                                pointBorderColor: '#fff',
+                                pointBorderWidth: 2
+                            },
+                            {
+                                label: 'Projected Need (Count)',
+                                data: [340, 335, 380],
+                                borderColor: '#e67e22',
+                                backgroundColor: 'rgba(230, 126, 34, 0.05)',
+                                borderWidth: 3,
+                                fill: true,
+                                tension: 0.4,
+                                pointRadius: 6,
+                                pointBackgroundColor: '#e67e22',
+                                pointBorderColor: '#fff',
+                                pointBorderWidth: 2,
+                                borderDash: [5, 5]
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top',
+                                labels: {
+                                    font: { size: 11, weight: 'bold' },
+                                    usePointStyle: true,
+                                    padding: 15
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { font: { size: 11 } },
+                                grid: { drawBorder: false, color: 'rgba(0,0,0,0.05)' }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { size: 11 } }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        
+
+        // (Seasonal comparison charts removed)
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadHospitalData();
+            initializeTimeSeriesCharts();
+        });
+    </script>
+</body>
+</html>

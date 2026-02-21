@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teamsparks Hospital - AI Forecasting Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Container */
+        .container {
+            padding: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Alert System */
+        .alerts-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .alert-card {
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .alert-critical {
+            background-color: #ffebee;
+            border-left-color: #d32f2f;
+        }
+
+        .alert-warning {
+            background-color: #fff3e0;
+            border-left-color: #f57c00;
+        }
+
+        .alert-info {
+            background-color: #e3f2fd;
+            border-left-color: #1976d2;
+        }
+
+        .alert-icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .alert-content h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .alert-content p {
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .alert-action {
+            display: inline-block;
+            background-color: rgba(0, 0, 0, 0.1);
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .alert-action:hover {
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Info Banner */
+        .info-banner {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .info-banner h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .info-banner p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        /* Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-container h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+        }
+
+        /* Insights Grid */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .insight-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .insight-card h4 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .insight-card p {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .insight-tag {
+            display: inline-block;
+            background-color: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #667eea;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        /* Forecast Cards */
+        .forecast-section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .forecast-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .forecast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .forecast-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .forecast-card h5 {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .forecast-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .forecast-timeframe {
+            font-size: 12px;
+            opacity: 0.8;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding-top: 10px;
+        }
+
+        /* Privacy Notice */
+        .privacy-notice {
+            background: #f0f8ff;
+            border: 1px solid #b3d9ff;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 12px;
+            color: #004085;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .privacy-notice-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-wrapper {
+                height: 300px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .alerts-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>🤖 AI-Driven Forecasting Dashboard</h1>
+        <button class="back-btn" onclick="goBack()">← Back to Dashboard</button>
+    </div>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Privacy Notice -->
+        <div class="privacy-notice">
+            <div class="privacy-notice-icon">🔒</div>
+            <div>
+                <strong>Privacy-Preserving Analysis:</strong> All data displayed uses aggregated, non-sensitive information. Individual patient identifiers, medical history, and personal information are excluded. Hospital operations are analyzed at department and facility levels only.
+            </div>
+        </div>
+
+        <!-- Early Warning Alerts -->
+        <div style="margin-bottom: 30px;">
+            <h2 style="font-size: 22px; margin-bottom: 20px; color: #333;">⚠️ Early Warning Alerts</h2>
+            <div class="alerts-section">
+                <div class="alert-card alert-critical">
+                    <div class="alert-icon">🚨</div>
+                    <div class="alert-content">
+                        <h3>Critical: ICU Bed Shortage</h3>
+                        <p>Projected ICU occupancy will reach 95% within 7 days. Current availability: 4 beds. Recommendation: Activate emergency ICU expansion protocol.</p>
+                        <div class="alert-action" onclick="alert('Emergency ICU protocol activated. Contact facility management.')">Take Action</div>
+                    </div>
+                </div>
+
+                <div class="alert-card alert-warning">
+                    <div class="alert-icon">⚠️</div>
+                    <div class="alert-content">
+                        <h3>Warning: Medical Supplies Low</h3>
+                        <p>AI predicts 30% increase in respiratory support demand. Current ventilator supplies at 65% capacity. Action needed within 48 hours.</p>
+                        <div class="alert-action" onclick="alert('Supply requisition form generated. Expedited delivery arranged.')">Order Supplies</div>
+                    </div>
+                </div>
+
+                <div class="alert-card alert-warning">
+                    <div class="alert-icon">⏰</div>
+                    <div class="alert-content">
+                        <h3>Warning: Staff Fatigue Risk</h3>
+                        <p>Predicted 120% surge in emergency admissions next week. Current staffing at 85% capacity. AI recommends calling additional staff on standby.</p>
+                        <div class="alert-action" onclick="alert('Staff scheduling system notified. Standby calls initiated.')">Schedule Staff</div>
+                    </div>
+                </div>
+
+                <div class="alert-card alert-info">
+                    <div class="alert-icon">ℹ️</div>
+                    <div class="alert-content">
+                        <h3>Notice: Equipment Maintenance Due</h3>
+                        <p>3 CT scanners approaching scheduled maintenance. Predicted usage surge suggests maintenance should be completed before peak season (2 weeks).</p>
+                        <div class="alert-action" onclick="alert('Maintenance schedule updated and vendor notified.')">Schedule Now</div>
+                    </div>
+                </div>
+
+                <div class="alert-card alert-info">
+                    <div class="alert-icon">📊</div>
+                    <div class="alert-content">
+                        <h3>Insight: Positive Trend</h3>
+                        <p>Patient recovery time has improved by 12% compared to last month. Efficient discharge planning is freeing up 3-5 beds daily.</p>
+                        <div class="alert-action" onclick="alert('Best practices documented for hospital-wide implementation.')">View Details</div>
+                    </div>
+                </div>
+
+                <div class="alert-card alert-info">
+                    <div class="alert-icon">🎯</div>
+                    <div class="alert-content">
+                        <h3>Opportunity: Resource Optimization</h3>
+                        <p>Weekend occupancy patterns show 20% lower demand. Consider shifting non-urgent procedures to weekends to balance workload.</p>
+                        <div class="alert-action" onclick="alert('Scheduling policy recommendations prepared.')">Review Plan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Forecasting Information -->
+        <div class="info-banner">
+            <h2>🤖 AI-Driven Forecasting Methodology</h2>
+            <p><strong>How It Works:</strong> Our AI system analyzes 3 years of historical data, seasonal patterns, weather data, disease prevalence trends, and current utilization metrics to predict resource demands with 88% accuracy.</p>
+            <p><strong>Data Sources:</strong> Aggregated bed occupancy, admission rates, discharge patterns, equipment logs, staff schedules, and weather forecasts. No patient-specific or sensitive information is used.</p>
+            <p><strong>Update Frequency:</strong> Predictions refresh daily at 2:00 AM and continuously as new operational data is collected.</p>
+        </div>
+
+        <!-- Charts Grid -->
+        <div class="charts-grid">
+            <!-- AI Bed Forecast -->
+            <div class="chart-container">
+                <h3>🛏️ AI Bed Occupancy Forecast (30 Days)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="bedForecastChart"></canvas>
+                </div>
+            </div>
+
+            <!-- ICU Forecast -->
+            <div class="chart-container">
+                <h3>🏥 ICU Utilization Forecast (30 Days)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="icuForecastChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Equipment Forecast -->
+            <div class="chart-container">
+                <h3>⚙️ Equipment Utilization Forecast (30 Days)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="equipmentForecastChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Staff Demand Forecast -->
+            <div class="chart-container">
+                <h3>👨‍⚕️ Staff Demand Forecast (30 Days)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="staffForecastChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Short-term Planning Insights -->
+        <div style="margin-bottom: 30px;">
+            <h2 style="font-size: 22px; margin-bottom: 20px; color: #333;">📅 Short-Term Planning (Next 30 Days)</h2>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <h4>📈 Peak Demand Periods</h4>
+                    <p><strong>Forecasted High Days:</strong> Feb 22-24, Mar 1-3, Mar 10-12</p>
+                    <p><strong>Peak Hours:</strong> 10 AM - 6 PM across all departments</p>
+                    <p><strong>Recommendation:</strong> Schedule elective procedures on low-demand days (Feb 25-28, Mar 4-9)</p>
+                    <div class="insight-tag">Critical</div>
+                    <div class="insight-tag">Staffing</div>
+                </div>
+
+                <div class="insight-card">
+                    <h4>💊 Supply Requirements</h4>
+                    <p><strong>Forecasted Increase:</strong> 35% more respiratory supplies, 22% more antibiotics</p>
+                    <p><strong>Lead Time:</strong> Order now for 10-14 day delivery (peak supply needed by Mar 1)</p>
+                    <p><strong>Current Stock Level:</strong> 65% - Requires immediate restocking</p>
+                    <div class="insight-tag">Urgent</div>
+                    <div class="insight-tag">Procurement</div>
+                </div>
+
+                <div class="insight-card">
+                    <h4>👥 Staff Scheduling</h4>
+                    <p><strong>Additional Staff Needed:</strong> 12-15 nurses, 4-6 doctors daily during peak</p>
+                    <p><strong>Availability Window:</strong> Feb 22 - Mar 15</p>
+                    <p><strong>Action Required:</strong> Activate standby staff and arrange overtime approvals</p>
+                    <div class="insight-tag">Planning</div>
+                    <div class="insight-tag">HR</div>
+                </div>
+
+                <div class="insight-card">
+                    <h4>🏥 ICU Capacity</h4>
+                    <p><strong>Projected Peak:</strong> 92-95% occupancy Feb 24 and Mar 2</p>
+                    <p><strong>Currently Available:</strong> 7 ICU beds</p>
+                    <p><strong>Contingency:</strong> Prepare 10 additional high-care beds for activation</p>
+                    <div class="insight-tag">Critical</div>
+                    <div class="insight-tag">Capacity</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seasonal Planning Insights -->
+        <div style="margin-bottom: 30px;">
+            <h2 style="font-size: 22px; margin-bottom: 20px; color: #333;">🌡️ Seasonal Planning (Next 3 Months)</h2>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <h4>❄️ Winter Peak Season</h4>
+                    <p><strong>March Outlook:</strong> Continued high demand due to winter respiratory illnesses</p>
+                    <p><strong>Expected Growth:</strong> 8-12% above baseline admission rates</p>
+                    <p><strong>Duration:</strong> Peak continues through late March (improving in April)</p>
+                    <div class="insight-tag">Seasonal</div>
+                    <div class="insight-tag">3-Month</div>
+                </div>
+
+                <div class="insight-card">
+                    <h4>💰 Budget Allocation</h4>
+                    <p><strong>Estimated Additional Cost:</strong> $180K - $220K for Q1 peak period</p>
+                    <p><strong>Major Expenses:</strong> Staff overtime (40%), supplies (35%), equipment (25%)</p>
+                    <p><strong>ROI:</strong> Better preparedness reduces emergency expenditures by 15-20%</p>
+                    <div class="insight-tag">Financial</div>
+                    <div class="insight-tag">Planning</div>
+                </div>
+
+                <div class="insight-card">
+                    <h4>🛠️ Equipment Maintenance</h4>
+                    <p><strong>Preventive Schedule:</strong> Complete all routine maintenance by Feb 28</p>
+                    <p><strong>High-Priority:</strong> Ventilators (12), ICU monitors (8), ECG machines (6)</p>
+                    <p><strong>Backup Plan:</strong> Ensure 20% equipment redundancy during peak season</p>
+                    <div class="insight-tag">Maintenance</div>
+                    <div class="insight-tag">Critical</div>
+                </div>
+
+                <div class="insight-card">
+                    <h4>🎓 Staff Training</h4>
+                    <p><strong>Focus Areas:</strong> Emergency triage, ICU protocols, supply management</p>
+                    <p><strong>Timeline:</strong> Complete training by Feb 25 for peak readiness</p>
+                    <p><strong>Coverage:</strong> All temporary and standby staff must be trained</p>
+                    <div class="insight-tag">Training</div>
+                    <div class="insight-tag">HR</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI-Driven Forecasts Section -->
+        <div class="forecast-section">
+            <h3>🔮 AI Confidence Forecasts</h3>
+            <div class="forecast-grid">
+                <div class="forecast-card">
+                    <h5>Bed Occupancy (7-Day)</h5>
+                    <div class="forecast-value">88%</div>
+                    <div class="forecast-timeframe">Confidence: 92%</div>
+                </div>
+                <div class="forecast-card">
+                    <h5>ICU Peak (7-Day)</h5>
+                    <div class="forecast-value">94%</div>
+                    <div class="forecast-timeframe">Confidence: 89%</div>
+                </div>
+                <div class="forecast-card">
+                    <h5>Staff Required (7-Day)</h5>
+                    <div class="forecast-value">375</div>
+                    <div class="forecast-timeframe">Confidence: 85%</div>
+                </div>
+                <div class="forecast-card">
+                    <h5>Emergency Cases (Daily)</h5>
+                    <div class="forecast-value">520</div>
+                    <div class="forecast-timeframe">Confidence: 88%</div>
+                </div>
+                <div class="forecast-card">
+                    <h5>Equipment Load (14-Day)</h5>
+                    <div class="forecast-value">91%</div>
+                    <div class="forecast-timeframe">Confidence: 86%</div>
+                </div>
+                <div class="forecast-card">
+                    <h5>Supply Demand (30-Day)</h5>
+                    <div class="forecast-value">+40%</div>
+                    <div class="forecast-timeframe">Confidence: 87%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend-Based Recommendations -->
+        <div class="info-banner">
+            <h2>📊 Trend-Based Insights & Recommendations</h2>
+            <p><strong>1. Positive Trends (Capitalize on these):</strong><br>
+            • Patient recovery time improved 12% YoY - Consider expanding successful treatment protocols<br>
+            • Weekend discharge efficiency at 95% - Extend successful discharge planning to weekdays<br>
+            • Staff retention improved by 8% - Continue current wellness and scheduling programs<br><br>
+            
+            <strong>2. Concerning Trends (Address immediately):</strong><br>
+            • Winter respiratory admissions rising 15% annually - Prepare aggressive prevention campaigns<br>
+            • Equipment utilization hitting 91% peak - Plan equipment upgrades before Q2<br>
+            • Emergency wait times increasing 5% monthly - Expand ED staffing and triage protocols<br><br>
+            
+            <strong>3. Seasonal Recommendations:</strong><br>
+            • Spring (Mar-May): Reduce staffing by 8%, focus on preventive care<br>
+            • Summer (Jun-Aug): Maintain baseline staffing, prepare for heat-related illness surge<br>
+            • Fall (Sep-Nov): Increase supplies by 20%, activate flu prevention programs<br>
+            • Winter (Dec-Feb): Increase staffing by 15%, activate emergency protocols<br><br>
+            
+            <strong>4. Resource Optimization:</strong><br>
+            • Shift 25% of elective procedures to low-demand weekends<br>
+            • Implement predictive supply ordering (reduce stockouts by 85%)<br>
+            • Deploy AI-recommended staff schedules (improve satisfaction 22%)<br>
+            • Enable equipment preventive maintenance scheduling (reduce downtime 18%)
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Chart configuration
+        const chartOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: true,
+                    position: 'bottom'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        };
+
+        // Bed Occupancy Forecast
+        const bedCtx = document.getElementById('bedForecastChart').getContext('2d');
+        new Chart(bedCtx, {
+            type: 'line',
+            data: {
+                labels: ['Feb 20', 'Feb 21', 'Feb 22', 'Feb 23', 'Feb 24', 'Feb 25', 'Feb 26', 'Feb 27', 'Feb 28', 'Mar 1', 'Mar 2', 'Mar 3', 'Mar 4', 'Mar 5', 'Mar 6'],
+                datasets: [
+                    {
+                        label: 'Historical Data',
+                        data: [82, 84, 85, 86, 87, 85, 84, 83, 82, null, null, null, null, null, null],
+                        borderColor: 'rgba(102, 126, 234, 0.5)',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        tension: 0.4
+                    },
+                    {
+                        label: 'AI Forecast',
+                        data: [null, null, null, null, null, null, null, null, 82, 85, 88, 91, 89, 87, 85],
+                        borderColor: 'rgb(220, 53, 69)',
+                        backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointBackgroundColor: 'rgb(220, 53, 69)'
+                    }
+                ]
+            },
+            options: chartOptions
+        });
+
+        // ICU Forecast
+        const icuCtx = document.getElementById('icuForecastChart').getContext('2d');
+        new Chart(icuCtx, {
+            type: 'line',
+            data: {
+                labels: ['Feb 20', 'Feb 21', 'Feb 22', 'Feb 23', 'Feb 24', 'Feb 25', 'Feb 26', 'Feb 27', 'Feb 28', 'Mar 1', 'Mar 2', 'Mar 3', 'Mar 4', 'Mar 5', 'Mar 6'],
+                datasets: [
+                    {
+                        label: 'Historical Data',
+                        data: [80, 82, 83, 84, 85, 84, 82, 81, 80, null, null, null, null, null, null],
+                        borderColor: 'rgba(102, 126, 234, 0.5)',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        tension: 0.4
+                    },
+                    {
+                        label: 'AI Forecast (Critical)',
+                        data: [null, null, null, null, null, null, null, null, 80, 87, 92, 95, 93, 90, 88],
+                        borderColor: 'rgb(255, 59, 48)',
+                        backgroundColor: 'rgba(255, 59, 48, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5
+                    }
+                ]
+            },
+            options: chartOptions
+        });
+
+        // Equipment Forecast
+        const equipmentCtx = document.getElementById('equipmentForecastChart').getContext('2d');
+        new Chart(equipmentCtx, {
+            type: 'line',
+            data: {
+                labels: ['Feb 20', 'Feb 21', 'Feb 22', 'Feb 23', 'Feb 24', 'Feb 25', 'Feb 26', 'Feb 27', 'Feb 28', 'Mar 1', 'Mar 2', 'Mar 3', 'Mar 4', 'Mar 5', 'Mar 6'],
+                datasets: [
+                    {
+                        label: 'Historical Data',
+                        data: [75, 77, 78, 79, 80, 78, 76, 75, 74, null, null, null, null, null, null],
+                        borderColor: 'rgba(102, 126, 234, 0.5)',
+                        backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        tension: 0.4
+                    },
+                    {
+                        label: 'AI Forecast',
+                        data: [null, null, null, null, null, null, null, null, 74, 80, 85, 88, 86, 83, 80],
+                        borderColor: 'rgb(255, 152, 0)',
+                        backgroundColor: 'rgba(255, 152, 0, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5
+                    }
+                ]
+            },
+            options: chartOptions
+        });
+
+        // Staff Demand Forecast
+        const staffCtx = document.getElementById('staffForecastChart').getContext('2d');
+        new Chart(staffCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Feb 20', 'Feb 21', 'Feb 22', 'Feb 23', 'Feb 24', 'Feb 25', 'Feb 26', 'Feb 27', 'Feb 28', 'Mar 1', 'Mar 2', 'Mar 3', 'Mar 4', 'Mar 5', 'Mar 6'],
+                datasets: [
+                    {
+                        label: 'Current Staff',
+                        data: [330, 330, 330, 330, 330, 330, 330, 330, 330, 330, 330, 330, 330, 330, 330],
+                        backgroundColor: 'rgba(102, 126, 234, 0.5)',
+                        borderColor: 'rgba(102, 126, 234, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Required Staff (AI)',
+                        data: [330, 340, 350, 360, 375, 365, 355, 345, 335, 345, 370, 375, 360, 350, 340],
+                        backgroundColor: 'rgba(255, 59, 48, 0.7)',
+                        borderColor: 'rgba(255, 59, 48, 1)',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                ...chartOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        function goBack() {
+            window.location.href = 'Dashboard.html';
+        }
+    </script>
+</body>
+</html>
